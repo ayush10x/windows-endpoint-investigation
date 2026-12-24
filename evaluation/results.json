@@ -1,0 +1,51 @@
+{
+  "baseline_metric": "review workload among determinate trigger results",
+  "evaluation": "non-blind local",
+  "groups": {
+    "development": {
+      "baseline": {
+        "no-trigger": 1,
+        "review": 4,
+        "unknown": 1
+      },
+      "baseline_eligible": 5,
+      "cases": 6,
+      "context": {
+        "closed-approved": 1,
+        "escalate": 1,
+        "pending-evidence": 4
+      },
+      "correct": 6,
+      "flows": {
+        "no-trigger \u2192 pending-evidence": 1,
+        "review \u2192 closed-approved": 1,
+        "review \u2192 escalate": 1,
+        "review \u2192 pending-evidence": 2,
+        "unknown \u2192 pending-evidence": 1
+      },
+      "mismatches": 0
+    },
+    "reserved-local": {
+      "baseline": {
+        "no-trigger": 0,
+        "review": 2,
+        "unknown": 1
+      },
+      "baseline_eligible": 2,
+      "cases": 3,
+      "context": {
+        "closed-approved": 1,
+        "escalate": 1,
+        "pending-evidence": 1
+      },
+      "correct": 3,
+      "flows": {
+        "review \u2192 closed-approved": 1,
+        "review \u2192 escalate": 1,
+        "unknown \u2192 pending-evidence": 1
+      },
+      "mismatches": 0
+    }
+  },
+  "manifest_sha256": "cbeefcce226edfa58f4aadd2134d0f2c235ebb75a77250e6be51ba625852bc7a"
+}

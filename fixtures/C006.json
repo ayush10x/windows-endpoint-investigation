@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "case_id": "C006",
+  "export_id": "LAB-X006",
+  "origin": "synthetic",
+  "start": "2026-01-14T16:00:00Z",
+  "end": "2026-01-14T16:20:00Z",
+  "cutoff": "2026-01-14T16:21:00Z",
+  "hosts": [
+    "LAB-WS-06",
+    "LAB-KIOSK-06"
+  ],
+  "coverage": {
+    "LAB-WS-06": {
+      "1": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ],
+      "3": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ],
+      "22": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ]
+    },
+    "LAB-KIOSK-06": {
+      "1": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ],
+      "3": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ],
+      "22": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ]
+    }
+  },
+  "alert": {
+    "host": "LAB-WS-06",
+    "record_id": 102,
+    "parent": "C:\\Program Files\\ExampleInventory\\Updater.exe",
+    "image": "C:\\ProgramData\\ExampleInventory\\CheckWorker.exe"
+  },
+  "change_lookup": {
+    "id": "LOOKUP-006",
+    "origin": "simulated",
+    "complete": true,
+    "available_at": "2026-01-14T16:18:00Z",
+    "authority": "Change desk"
+  },
+  "tickets": [
+    {
+      "id": "CHG-006",
+      "origin": "simulated",
+      "status": "approved",
+      "host": "LAB-WS-06",
+      "user": "LAB\\deploy-svc",
+      "parent": "C:\\Program Files\\ExampleInventory\\Updater.exe",
+      "image": "C:\\ProgramData\\ExampleInventory\\CheckWorker.exe",
+      "package_sha256": "51556db2226c5a11c192ba79718022044b19c83681783d8f71781d79e45e1ec7",
+      "available_at": "2026-01-14T15:30:00Z",
+      "start": "2026-01-14T15:50:00Z",
+      "end": "2026-01-14T16:15:00Z"
+    }
+  ],
+  "packages": [
+    {
+      "id": "PKG-006",
+      "origin": "simulated",
+      "ticket_id": "CHG-006",
+      "host": "LAB-WS-06",
+      "package_sha256": "51556db2226c5a11c192ba79718022044b19c83681783d8f71781d79e45e1ec7",
+      "available_at": "2026-01-14T16:03:00Z",
+      "authority": "Release records"
+    }
+  ],
+  "destination_reference": {
+    "id": "NET-006",
+    "origin": "simulated",
+    "ip": "192.0.2.44",
+    "port": 443,
+    "available_at": "2026-01-14T15:45:00Z",
+    "authority": "Network service owner"
+  },
+  "events": [
+    {
+      "Computer": "LAB-WS-06",
+      "Provider": "Microsoft-Windows-Sysmon",
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "EventID": 1,
+      "EventRecordID": 102,
+      "UtcTime": "2026-01-14T16:05:00Z",
+      "available_at": "2026-01-14T16:05:00Z",
+      "origin": "synthetic",
+      "ProcessGuid": "00000000-0000-0000-0000-000000000066",
+      "Image": "C:\\ProgramData\\ExampleInventory\\InventoryWorker.exe",
+      "User": "LAB\\deploy-svc",
+      "ParentProcessGuid": "00000000-0000-0000-0000-000000000065",
+      "Hashes": "51556db2226c5a11c192ba79718022044b19c83681783d8f71781d79e45e1ec7"
+    },
+    {
+      "Computer": "LAB-WS-06",
+      "Provider": "Microsoft-Windows-Sysmon",
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "EventID": 1,
+      "EventRecordID": 101,
+      "UtcTime": "2026-01-14T16:04:00Z",
+      "available_at": "2026-01-14T16:04:00Z",
+      "origin": "synthetic",
+      "ProcessGuid": "00000000-0000-0000-0000-000000000065",
+      "Image": "C:\\Program Files\\ExampleInventory\\Updater.exe",
+      "User": "LAB\\deploy-svc"
+    },
+    {
+      "Computer": "LAB-KIOSK-06",
+      "Provider": "Microsoft-Windows-Sysmon",
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "EventID": 1,
+      "EventRecordID": 201,
+      "UtcTime": "2026-01-14T16:02:00Z",
+      "available_at": "2026-01-14T16:02:00Z",
+      "origin": "synthetic",
+      "ProcessGuid": "00000000-0000-0000-0000-0000000000c9",
+      "Image": "C:\\Program Files\\ExampleCommon\\Status.exe",
+      "User": "LAB\\deploy-svc"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "fixture": "C001.json",
+  "fixture_sha256": "02b6f399277d85e83bb89a3434092474cb10957b938405debace62c89a7c1c41",
+  "rows": [
+    {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Computer": "LAB-FIN-01",
+      "EventID": 1,
+      "EventRecordID": 201,
+      "Image": "C:\\Program Files\\ExampleFinance\\Updater.exe",
+      "ProcessGuid": "00000000-0000-0000-0000-0000000000c9",
+      "Provider": "Microsoft-Windows-Sysmon",
+      "User": "LAB\\deploy-svc",
+      "UtcTime": "2026-01-14T16:04:00Z",
+      "availability_utc": "2026-01-14T16:04:00.000000Z",
+      "available_at": "2026-01-14T16:04:00Z",
+      "evidence_id": "LAB-X001:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:201",
+      "export_id": "LAB-X001",
+      "image_normalized": "c:\\program files\\examplefinance\\updater.exe",
+      "origin": "synthetic",
+      "parent_guid": null,
+      "process_guid": "00000000-0000-0000-0000-0000000000c9",
+      "raw_locators": [
+        "/events/3"
+      ],
+      "row_sha256": "7200f2075df250138d3cf3b07aa330ce1be3ee5d6020292721fe79262f6e4a36",
+      "utc": "2026-01-14T16:04:00.000000Z"
+    },
+    {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Computer": "LAB-FIN-02",
+      "EventID": 1,
+      "EventRecordID": 101,
+      "Image": "C:\\Program Files\\ExampleFinance\\Updater.exe",
+      "ProcessGuid": "00000000-0000-0000-0000-000000000065",
+      "Provider": "Microsoft-Windows-Sysmon",
+      "User": "LAB\\deploy-svc",
+      "UtcTime": "2026-01-14T16:04:00Z",
+      "availability_utc": "2026-01-14T16:04:00.000000Z",
+      "available_at": "2026-01-14T16:04:00Z",
+      "evidence_id": "LAB-X001:LAB-FIN-02:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101",
+      "export_id": "LAB-X001",
+      "image_normalized": "c:\\program files\\examplefinance\\updater.exe",
+      "origin": "synthetic",
+      "parent_guid": null,
+      "process_guid": "00000000-0000-0000-0000-000000000065",
+      "raw_locators": [
+        "/events/1"
+      ],
+      "row_sha256": "8071cdd477265cec6d9a2bc1be0c5affcc763ba8d4137143da9816ca2da7d21c",
+      "utc": "2026-01-14T16:04:00.000000Z"
+    },
+    {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Computer": "LAB-FIN-01",
+      "EventID": 1,
+      "EventRecordID": 202,
+      "Hashes": "61459650fd0fdff2193e0f83cb9d0c6e3c97b7a44ce957f3fd3f1828ef2051eb",
+      "Image": "C:\\ProgramData\\ExampleFinance\\CheckWorker.exe",
+      "ParentProcessGuid": "00000000-0000-0000-0000-0000000000c9",
+      "ProcessGuid": "00000000-0000-0000-0000-0000000000ca",
+      "Provider": "Microsoft-Windows-Sysmon",
+      "User": "LAB\\deploy-svc",
+      "UtcTime": "2026-01-14T16:05:00Z",
+      "availability_utc": "2026-01-14T16:05:00.000000Z",
+      "available_at": "2026-01-14T16:05:00Z",
+      "evidence_id": "LAB-X001:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:202",
+      "export_id": "LAB-X001",
+      "image_normalized": "c:\\programdata\\examplefinance\\checkworker.exe",
+      "origin": "synthetic",
+      "parent_guid": "00000000-0000-0000-0000-0000000000c9",
+      "process_guid": "00000000-0000-0000-0000-0000000000ca",
+      "raw_locators": [
+        "/events/2"
+      ],
+      "row_sha256": "1f2ec70dd5d931f061e4aaa5b69c8849af5fcd9da47d14a2179663a137d8d3c7",
+      "utc": "2026-01-14T16:05:00.000000Z"
+    },
+    {
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Computer": "LAB-FIN-02",
+      "EventID": 1,
+      "EventRecordID": 102,
+      "Hashes": "61459650fd0fdff2193e0f83cb9d0c6e3c97b7a44ce957f3fd3f1828ef2051eb",
+      "Image": "C:\\ProgramData\\ExampleFinance\\CheckWorker.exe",
+      "ParentProcessGuid": "00000000-0000-0000-0000-000000000065",
+      "ProcessGuid": "00000000-0000-0000-0000-000000000066",
+      "Provider": "Microsoft-Windows-Sysmon",
+      "User": "LAB\\deploy-svc",
+      "UtcTime": "2026-01-14T16:05:00Z",
+      "availability_utc": "2026-01-14T16:05:00.000000Z",
+      "available_at": "2026-01-14T16:05:00Z",
+      "evidence_id": "LAB-X001:LAB-FIN-02:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102",
+      "export_id": "LAB-X001",
+      "image_normalized": "c:\\programdata\\examplefinance\\checkworker.exe",
+      "origin": "synthetic",
+      "parent_guid": "00000000-0000-0000-0000-000000000065",
+      "process_guid": "00000000-0000-0000-0000-000000000066",
+      "raw_locators": [
+        "/events/0"
+      ],
+      "row_sha256": "ac806ad239ef0aa66271d55b814fb3dcb6a19b27b51fd363b52dc7dfe224f818",
+      "utc": "2026-01-14T16:05:00.000000Z"
+    }
+  ]
+}

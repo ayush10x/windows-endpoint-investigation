@@ -1,0 +1,47 @@
+[
+  {
+    "case_id": "C001",
+    "expected_route": "closed-approved",
+    "rationale": "Exact approved change and separate package verification agree."
+  },
+  {
+    "case_id": "C002",
+    "expected_route": "escalate",
+    "rationale": "Wrong-host ticket with independently corroborated destination."
+  },
+  {
+    "case_id": "C003",
+    "expected_route": "pending-evidence",
+    "rationale": "Wrong-host scope with connection unavailable at the decision cutoff."
+  },
+  {
+    "case_id": "C004",
+    "expected_route": "pending-evidence",
+    "rationale": "Two distinct candidate parent records."
+  },
+  {
+    "case_id": "C005",
+    "expected_route": "pending-evidence",
+    "rationale": "Change expired before child creation; no positive corroboration."
+  },
+  {
+    "case_id": "C006",
+    "expected_route": "pending-evidence",
+    "rationale": "Resolved process link does not reproduce the alert image."
+  },
+  {
+    "case_id": "C007",
+    "expected_route": "escalate",
+    "rationale": "Wrong-host ticket with independently corroborated destination."
+  },
+  {
+    "case_id": "C008",
+    "expected_route": "closed-approved",
+    "rationale": "Exact approved change and separate package verification agree."
+  },
+  {
+    "case_id": "C009",
+    "expected_route": "pending-evidence",
+    "rationale": "Two distinct candidate parent records."
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "counts": {
+    "match": 2,
+    "nonmatch": 0,
+    "unknown": 1
+  },
+  "cutoff_utc": "2026-01-14T16:21:00.000000Z",
+  "fully_covered": 2,
+  "hosts": [
+    {
+      "classification": "match",
+      "evidence_ids": [
+        "LAB-X003:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102"
+      ],
+      "host": "LAB-FIN-01",
+      "missing_image_fields": false,
+      "observed": true,
+      "process_coverage": true
+    },
+    {
+      "classification": "match",
+      "evidence_ids": [
+        "LAB-X003:LAB-FIN-02:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:202"
+      ],
+      "host": "LAB-FIN-02",
+      "missing_image_fields": false,
+      "observed": true,
+      "process_coverage": true
+    },
+    {
+      "classification": "unknown",
+      "evidence_ids": [],
+      "host": "LAB-FIN-03",
+      "missing_image_fields": false,
+      "observed": false,
+      "process_coverage": false
+    }
+  ],
+  "indicator": "c:\\programdata\\examplefinance\\checkworker.exe",
+  "indicator_type": "normalized-image-path",
+  "input_sha256": "f410cf5de08dad35279c415c34a0910d3cc7e9dd90b7f8bf9e4db81098cf70e0",
+  "observed": 2,
+  "original_image": "C:\\ProgramData\\ExampleFinance\\CheckWorker.exe",
+  "query": "scope/v1",
+  "requested": 3,
+  "window_end_utc": "2026-01-14T16:20:00.000000Z",
+  "window_start_utc": "2026-01-14T16:00:00.000000Z"
+}

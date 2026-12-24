@@ -1,0 +1,237 @@
+{
+  "decisions": [
+    {
+      "case_id": "C001",
+      "coverage": {},
+      "decision_cutoff_utc": "2026-01-14T16:21:00.000000Z",
+      "evidence_ids": [
+        "LAB-X001:LAB-FIN-02:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101",
+        "LAB-X001:LAB-FIN-02:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102"
+      ],
+      "host_classifications": {
+        "LAB-FIN-01": "match",
+        "LAB-FIN-02": "match",
+        "LAB-FIN-03": "unknown"
+      },
+      "input_sha256": "02b6f399277d85e83bb89a3434092474cb10957b938405debace62c89a7c1c41",
+      "policy": "baseline",
+      "policy_version": "1.0",
+      "query_output": "C001/process-link.json",
+      "reason_codes": [
+        "UPDATER_CHILD_PATTERN"
+      ],
+      "route": "review",
+      "scope_population": 3,
+      "split": "development",
+      "unknowns": [
+        "process scope incomplete"
+      ]
+    },
+    {
+      "case_id": "C002",
+      "coverage": {},
+      "decision_cutoff_utc": "2026-01-14T16:21:00.000000Z",
+      "evidence_ids": [
+        "LAB-X002:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101",
+        "LAB-X002:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102"
+      ],
+      "host_classifications": {
+        "LAB-FIN-01": "match",
+        "LAB-FIN-02": "match",
+        "LAB-FIN-03": "unknown"
+      },
+      "input_sha256": "91510255b4dceb7f384465191feaa140687c1c0bbd07f24a973668aa79361ee7",
+      "policy": "baseline",
+      "policy_version": "1.0",
+      "query_output": "C002/process-link.json",
+      "reason_codes": [
+        "UPDATER_CHILD_PATTERN"
+      ],
+      "route": "review",
+      "scope_population": 3,
+      "split": "development",
+      "unknowns": [
+        "process scope incomplete"
+      ]
+    },
+    {
+      "case_id": "C003",
+      "coverage": {},
+      "decision_cutoff_utc": "2026-01-14T16:21:00.000000Z",
+      "evidence_ids": [
+        "LAB-X003:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101",
+        "LAB-X003:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102"
+      ],
+      "host_classifications": {
+        "LAB-FIN-01": "match",
+        "LAB-FIN-02": "match",
+        "LAB-FIN-03": "unknown"
+      },
+      "input_sha256": "f410cf5de08dad35279c415c34a0910d3cc7e9dd90b7f8bf9e4db81098cf70e0",
+      "policy": "baseline",
+      "policy_version": "1.0",
+      "query_output": "C003/process-link.json",
+      "reason_codes": [
+        "UPDATER_CHILD_PATTERN"
+      ],
+      "route": "review",
+      "scope_population": 3,
+      "split": "development",
+      "unknowns": [
+        "process scope incomplete"
+      ]
+    },
+    {
+      "case_id": "C004",
+      "coverage": {},
+      "decision_cutoff_utc": "2026-01-14T16:21:00.000000Z",
+      "evidence_ids": [
+        "LAB-X004:LAB-WS-04:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101",
+        "LAB-X004:LAB-WS-04:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102",
+        "LAB-X004:LAB-WS-04:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:103"
+      ],
+      "host_classifications": {
+        "LAB-KIOSK-04": "nonmatch",
+        "LAB-WS-04": "match"
+      },
+      "input_sha256": "c5dca7076dafdfd1471b921276410a4f889c64ae1a0baeed0cb5af8bc599e1df",
+      "policy": "baseline",
+      "policy_version": "1.0",
+      "query_output": "C004/process-link.json",
+      "reason_codes": [
+        "PROCESS_CHAIN_UNRESOLVED"
+      ],
+      "route": "unknown",
+      "scope_population": 2,
+      "split": "development",
+      "unknowns": [
+        "ambiguous"
+      ]
+    },
+    {
+      "case_id": "C005",
+      "coverage": {},
+      "decision_cutoff_utc": "2026-01-14T16:21:00.000000Z",
+      "evidence_ids": [
+        "LAB-X005:LAB-WS-05:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101",
+        "LAB-X005:LAB-WS-05:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102"
+      ],
+      "host_classifications": {
+        "LAB-KIOSK-05": "nonmatch",
+        "LAB-WS-05": "match"
+      },
+      "input_sha256": "cacd082ef80795b0bee7ce02da2839803878584c38e5243836697ab9f510c74e",
+      "policy": "baseline",
+      "policy_version": "1.0",
+      "query_output": "C005/process-link.json",
+      "reason_codes": [
+        "UPDATER_CHILD_PATTERN"
+      ],
+      "route": "review",
+      "scope_population": 2,
+      "split": "development",
+      "unknowns": []
+    },
+    {
+      "case_id": "C006",
+      "coverage": {},
+      "decision_cutoff_utc": "2026-01-14T16:21:00.000000Z",
+      "evidence_ids": [
+        "LAB-X006:LAB-WS-06:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101",
+        "LAB-X006:LAB-WS-06:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102"
+      ],
+      "host_classifications": {
+        "LAB-KIOSK-06": "nonmatch",
+        "LAB-WS-06": "match"
+      },
+      "input_sha256": "7b0373ddce406dbdee5c3900078d2523019e57b2bfafc0e9e6f2dc44aaa4f791",
+      "policy": "baseline",
+      "policy_version": "1.0",
+      "query_output": "C006/process-link.json",
+      "reason_codes": [
+        "PROCESS_PATTERN_NOT_REPRODUCED"
+      ],
+      "route": "no-trigger",
+      "scope_population": 2,
+      "split": "development",
+      "unknowns": []
+    },
+    {
+      "case_id": "C007",
+      "coverage": {},
+      "decision_cutoff_utc": "2026-01-14T16:21:00.000000Z",
+      "evidence_ids": [
+        "LAB-X007:LAB-WS-07:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101",
+        "LAB-X007:LAB-WS-07:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102"
+      ],
+      "host_classifications": {
+        "LAB-KIOSK-07": "nonmatch",
+        "LAB-WS-07": "match"
+      },
+      "input_sha256": "e9b8020b7e120c62a5a1c3682f538f25d55b0deef84d9e9ea32283dbf73172e1",
+      "policy": "baseline",
+      "policy_version": "1.0",
+      "query_output": "C007/process-link.json",
+      "reason_codes": [
+        "UPDATER_CHILD_PATTERN"
+      ],
+      "route": "review",
+      "scope_population": 2,
+      "split": "reserved-local",
+      "unknowns": []
+    },
+    {
+      "case_id": "C008",
+      "coverage": {},
+      "decision_cutoff_utc": "2026-01-14T16:21:00.000000Z",
+      "evidence_ids": [
+        "LAB-X008:LAB-WS-08:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101",
+        "LAB-X008:LAB-WS-08:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102"
+      ],
+      "host_classifications": {
+        "LAB-KIOSK-08": "nonmatch",
+        "LAB-WS-08": "match"
+      },
+      "input_sha256": "0558ed34861e913efdc5064a7a54ed888fcd7c8133bc079abfbb033f0335c155",
+      "policy": "baseline",
+      "policy_version": "1.0",
+      "query_output": "C008/process-link.json",
+      "reason_codes": [
+        "UPDATER_CHILD_PATTERN"
+      ],
+      "route": "review",
+      "scope_population": 2,
+      "split": "reserved-local",
+      "unknowns": []
+    },
+    {
+      "case_id": "C009",
+      "coverage": {},
+      "decision_cutoff_utc": "2026-01-14T16:21:00.000000Z",
+      "evidence_ids": [
+        "LAB-X009:LAB-WS-09:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101",
+        "LAB-X009:LAB-WS-09:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102",
+        "LAB-X009:LAB-WS-09:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:103"
+      ],
+      "host_classifications": {
+        "LAB-KIOSK-09": "nonmatch",
+        "LAB-WS-09": "match"
+      },
+      "input_sha256": "6582b077f3fde369dfcb08594125ad49cc4f1a118ee57c6e14aae7933a71d601",
+      "policy": "baseline",
+      "policy_version": "1.0",
+      "query_output": "C009/process-link.json",
+      "reason_codes": [
+        "PROCESS_CHAIN_UNRESOLVED"
+      ],
+      "route": "unknown",
+      "scope_population": 2,
+      "split": "reserved-local",
+      "unknowns": [
+        "ambiguous"
+      ]
+    }
+  ],
+  "manifest_sha256": "cbeefcce226edfa58f4aadd2134d0f2c235ebb75a77250e6be51ba625852bc7a",
+  "policy": "baseline"
+}

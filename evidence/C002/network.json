@@ -1,0 +1,15 @@
+{
+  "22": {
+    "evidence_ids": [
+      "LAB-X002:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:106"
+    ],
+    "status": "observed"
+  },
+  "3": {
+    "evidence_ids": [
+      "LAB-X002:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:105"
+    ],
+    "status": "observed"
+  },
+  "input_sha256": "91510255b4dceb7f384465191feaa140687c1c0bbd07f24a973668aa79361ee7"
+}

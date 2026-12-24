@@ -1,0 +1,17 @@
+requirement,artifact,verification,release_version,status,evidence
+A evidence authorized and reusable,docs/sources.md,source provenance and license review,policy-pin.sha256,BLOCKED,No suitable actual Sysmon export plus matched comparator
+A synthetic fixture identity and provenance,fixtures/manifest.csv,src validate reference evidence,policy-pin.sha256,PASS,Fixtures hashed and normalized rows trace to raw pointers
+B exact bounded process join,queries/process_link.py,src process-link case C002 and regression tests,policy-pin.sha256,PASS,Parent 101 and child 102 with exact host/export/UTC
+B context pivot and missing telemetry,queries/network.py,src replay and cutoff tests,policy-pin.sha256,PASS,105 EID3 and 106 EID22 linked or visibly unknown
+B host scope indicator and counts,queries/scope.py,src scope case C002 and scope tests,policy-pin.sha256,PASS,2 match 0 nonmatch 1 unknown
+C independent scenario comparator and policy,src/policy.py,src replay with same pinned inputs,policy-pin.sha256,PASS,CHG-001 and PKG-001 align with observed host/account/time/hash
+C three worked routes and amendment,reports/cases,src validate canonical output and report tests,policy-pin.sha256,PASS,Closed-approved escalate and pending
+D frozen split/statistics,evaluation/ledger.csv,evaluation.score plus exact ledger comparison,policy-pin.sha256,PASS,6 development and 3 reserved-local
+D genuine independent blind evaluation,evaluation/holder.md,independent seal protocol,policy-pin.sha256,BLOCKED,No independent holder/input/label reveal
+E authorization and exercise verification,reports/escalation/manager-memo.md,src response and test_response,policy-pin.sha256,PASS,Correct receipt and fallback; 1 unknown keeps case open
+Technical fresh offline replay and exact artifacts,review/technical-verification.md,clean Git copy and hash/link/score/tests,policy-pin.sha256,PASS,20 tests
+Human peer replay and takeover,review/peer-handoff.md,unbriefed human challenge and retest,policy-pin.sha256,BLOCKED,No human replay received
+Hiring handoff and walkthrough,demo/walkthrough.md,script evidence links; recording/cold read pending,policy-pin.sha256,PASS,Script and README local; human checks separate
+Hiring timed human check,review/cold-reader.md,timed reader check,policy-pin.sha256,BLOCKED,No timed reader result
+Artifact checks,review/reviewer-findings.md,artifact-specific retest,policy-pin.sha256,PASS,Readability evidence and response checks
+Privacy and public deliverable,review/technical-verification.md,screen tracked tree and verify signed-out access,policy-pin.sha256,PASS,HTTP 200 without authentication for repo/case/replay/demo

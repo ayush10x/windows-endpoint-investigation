@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "case_id": "C001",
+  "export_id": "LAB-X001",
+  "origin": "synthetic",
+  "start": "2026-01-14T16:00:00Z",
+  "end": "2026-01-14T16:20:00Z",
+  "cutoff": "2026-01-14T16:21:00Z",
+  "hosts": [
+    "LAB-FIN-01",
+    "LAB-FIN-02",
+    "LAB-FIN-03"
+  ],
+  "coverage": {
+    "LAB-FIN-01": {
+      "1": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ],
+      "3": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ],
+      "22": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ]
+    },
+    "LAB-FIN-02": {
+      "1": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ],
+      "3": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ],
+      "22": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ]
+    },
+    "LAB-FIN-03": {}
+  },
+  "alert": {
+    "host": "LAB-FIN-02",
+    "record_id": 102,
+    "parent": "C:\\Program Files\\ExampleFinance\\Updater.exe",
+    "image": "C:\\ProgramData\\ExampleFinance\\CheckWorker.exe"
+  },
+  "change_lookup": {
+    "id": "LOOKUP-001",
+    "origin": "simulated",
+    "complete": true,
+    "available_at": "2026-01-14T16:18:00Z",
+    "authority": "Change desk"
+  },
+  "tickets": [
+    {
+      "id": "CHG-001",
+      "origin": "simulated",
+      "status": "approved",
+      "host": "LAB-FIN-02",
+      "user": "LAB\\deploy-svc",
+      "parent": "C:\\Program Files\\ExampleFinance\\Updater.exe",
+      "image": "C:\\ProgramData\\ExampleFinance\\CheckWorker.exe",
+      "package_sha256": "61459650fd0fdff2193e0f83cb9d0c6e3c97b7a44ce957f3fd3f1828ef2051eb",
+      "available_at": "2026-01-14T15:30:00Z",
+      "start": "2026-01-14T15:50:00Z",
+      "end": "2026-01-14T16:15:00Z"
+    }
+  ],
+  "packages": [
+    {
+      "id": "PKG-001",
+      "origin": "simulated",
+      "ticket_id": "CHG-001",
+      "host": "LAB-FIN-02",
+      "package_sha256": "61459650fd0fdff2193e0f83cb9d0c6e3c97b7a44ce957f3fd3f1828ef2051eb",
+      "available_at": "2026-01-14T16:03:00Z",
+      "authority": "Release records"
+    }
+  ],
+  "destination_reference": {
+    "id": "NET-001",
+    "origin": "simulated",
+    "ip": "192.0.2.44",
+    "port": 443,
+    "available_at": "2026-01-14T15:45:00Z",
+    "authority": "Network service owner"
+  },
+  "events": [
+    {
+      "Computer": "LAB-FIN-02",
+      "Provider": "Microsoft-Windows-Sysmon",
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "EventID": 1,
+      "EventRecordID": 102,
+      "UtcTime": "2026-01-14T16:05:00Z",
+      "available_at": "2026-01-14T16:05:00Z",
+      "origin": "synthetic",
+      "ProcessGuid": "00000000-0000-0000-0000-000000000066",
+      "Image": "C:\\ProgramData\\ExampleFinance\\CheckWorker.exe",
+      "User": "LAB\\deploy-svc",
+      "ParentProcessGuid": "00000000-0000-0000-0000-000000000065",
+      "Hashes": "61459650fd0fdff2193e0f83cb9d0c6e3c97b7a44ce957f3fd3f1828ef2051eb"
+    },
+    {
+      "Computer": "LAB-FIN-02",
+      "Provider": "Microsoft-Windows-Sysmon",
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "EventID": 1,
+      "EventRecordID": 101,
+      "UtcTime": "2026-01-14T16:04:00Z",
+      "available_at": "2026-01-14T16:04:00Z",
+      "origin": "synthetic",
+      "ProcessGuid": "00000000-0000-0000-0000-000000000065",
+      "Image": "C:\\Program Files\\ExampleFinance\\Updater.exe",
+      "User": "LAB\\deploy-svc"
+    },
+    {
+      "Computer": "LAB-FIN-01",
+      "Provider": "Microsoft-Windows-Sysmon",
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "EventID": 1,
+      "EventRecordID": 202,
+      "UtcTime": "2026-01-14T16:05:00Z",
+      "available_at": "2026-01-14T16:05:00Z",
+      "origin": "synthetic",
+      "ProcessGuid": "00000000-0000-0000-0000-0000000000ca",
+      "Image": "C:\\ProgramData\\ExampleFinance\\CheckWorker.exe",
+      "User": "LAB\\deploy-svc",
+      "ParentProcessGuid": "00000000-0000-0000-0000-0000000000c9",
+      "Hashes": "61459650fd0fdff2193e0f83cb9d0c6e3c97b7a44ce957f3fd3f1828ef2051eb"
+    },
+    {
+      "Computer": "LAB-FIN-01",
+      "Provider": "Microsoft-Windows-Sysmon",
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "EventID": 1,
+      "EventRecordID": 201,
+      "UtcTime": "2026-01-14T16:04:00Z",
+      "available_at": "2026-01-14T16:04:00Z",
+      "origin": "synthetic",
+      "ProcessGuid": "00000000-0000-0000-0000-0000000000c9",
+      "Image": "C:\\Program Files\\ExampleFinance\\Updater.exe",
+      "User": "LAB\\deploy-svc"
+    }
+  ]
+}

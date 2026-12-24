@@ -1,0 +1,70 @@
+{
+  "origin": "simulated",
+  "case_id": "C002",
+  "recommendation": {
+    "id": "REC-C002",
+    "host": "LAB-FIN-01",
+    "action": "mock-host-isolation",
+    "lead": "Incident lead",
+    "operator": "Endpoint operator",
+    "service_owner": "Finance service owner",
+    "verifier": "Verification analyst",
+    "approver_due": "2026-01-14T16:31:00Z",
+    "next_check": "2026-01-14T16:32:00Z"
+  },
+  "authorization": {
+    "origin": "simulated",
+    "id": "AUTH-C002",
+    "recommendation_id": "REC-C002",
+    "host": "LAB-FIN-01",
+    "action": "mock-host-isolation",
+    "approved_by": "Incident lead",
+    "operator": "Endpoint operator",
+    "utc": "2026-01-14T16:22:00Z",
+    "expires_utc": "2026-01-14T16:27:00Z"
+  },
+  "receipt": {
+    "origin": "simulated",
+    "id": "RCPT-C002",
+    "authorization_id": "AUTH-C002",
+    "host": "LAB-FIN-01",
+    "action": "mock-host-isolation",
+    "operator": "Endpoint operator",
+    "utc": "2026-01-14T16:24:00Z",
+    "result": "recorded-simulated"
+  },
+  "health": {
+    "origin": "simulated",
+    "id": "HEALTH-C002",
+    "receipt_id": "RCPT-C002",
+    "host": "LAB-FIN-01",
+    "checked_by": "Finance service owner",
+    "check": "Finance close on standby workstation",
+    "result": "pass",
+    "utc": "2026-01-14T16:28:00Z"
+  },
+  "rescope": {
+    "origin": "simulated",
+    "id": "SCOPE-C002",
+    "receipt_id": "RCPT-C002",
+    "verifier": "Verification analyst",
+    "input_sha256": "91510255b4dceb7f384465191feaa140687c1c0bbd07f24a973668aa79361ee7",
+    "start": "2026-01-14T16:24:00Z",
+    "end": "2026-01-14T16:30:00Z",
+    "cutoff": "2026-01-14T16:31:00Z",
+    "classifications": {
+      "LAB-FIN-01": "nonmatch",
+      "LAB-FIN-02": "nonmatch",
+      "LAB-FIN-03": "unknown"
+    }
+  },
+  "gap_review": {
+    "origin": "simulated",
+    "id": "GAP-C002",
+    "receipt_id": "RCPT-C002",
+    "accepted_by": "Incident lead",
+    "status": "open",
+    "assessment": "Verify coverage on LAB-FIN-03 and confirm the unexpected destination with endpoint evidence.",
+    "utc": "2026-01-14T16:31:00Z"
+  }
+}

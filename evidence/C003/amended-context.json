@@ -1,0 +1,60 @@
+{
+  "decisions": [
+    {
+      "case_id": "C003",
+      "check_in_utc": "2026-01-14T16:34:00.000000Z",
+      "confidence": "moderate",
+      "coverage": {
+        "22": {
+          "evidence_ids": [
+            "LAB-X003:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:106"
+          ],
+          "status": "observed"
+        },
+        "3": {
+          "evidence_ids": [
+            "LAB-X003:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:105"
+          ],
+          "status": "observed"
+        }
+      },
+      "decision_cutoff_utc": "2026-01-14T16:24:00.000000Z",
+      "evidence_ids": [
+        "CHG-003",
+        "LAB-X003:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101",
+        "LAB-X003:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102",
+        "LAB-X003:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:105",
+        "LOOKUP-003",
+        "NET-003"
+      ],
+      "host_classifications": {
+        "LAB-FIN-01": "match",
+        "LAB-FIN-02": "match",
+        "LAB-FIN-03": "unknown"
+      },
+      "input_sha256": "f410cf5de08dad35279c415c34a0910d3cc7e9dd90b7f8bf9e4db81098cf70e0",
+      "lifecycle": "open",
+      "next_action": "Decide whether to authorize the fictional one-host recommendation",
+      "owner": "Incident lead",
+      "policy": "context",
+      "policy_version": "1.0",
+      "priority": "urgent",
+      "query_output": "C003/process-link.json",
+      "reason_codes": [
+        "NO_APPLICABLE_CHANGE",
+        "UNEXPECTED_CONNECTION_CORROBORATED"
+      ],
+      "response_state": "recommended-simulated",
+      "route": "escalate",
+      "scope_population": 3,
+      "severity": "high",
+      "split": "development",
+      "unknowns": [
+        "process scope incomplete"
+      ],
+      "urgency": "urgent"
+    }
+  ],
+  "manifest_sha256": "cbeefcce226edfa58f4aadd2134d0f2c235ebb75a77250e6be51ba625852bc7a",
+  "policy": "context"
+}

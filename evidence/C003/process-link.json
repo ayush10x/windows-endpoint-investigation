@@ -1,0 +1,18 @@
+{
+  "child_evidence_id": "LAB-X003:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102",
+  "cutoff_utc": "2026-01-14T16:21:00.000000Z",
+  "export_id": "LAB-X003",
+  "input_sha256": "f410cf5de08dad35279c415c34a0910d3cc7e9dd90b7f8bf9e4db81098cf70e0",
+  "parent_candidates": [
+    "LAB-X003:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101"
+  ],
+  "parent_end_utc": "2026-01-14T16:05:00.000000Z",
+  "parent_start_utc": "2026-01-14T16:00:00.000000Z",
+  "query": "process-link/v1",
+  "status": "linked",
+  "target_host": "LAB-FIN-01",
+  "target_record_id": 102,
+  "time_excluded_candidates": [],
+  "window_end_utc": "2026-01-14T16:20:00.000000Z",
+  "window_start_utc": "2026-01-14T16:00:00.000000Z"
+}

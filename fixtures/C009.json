@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "case_id": "C009",
+  "export_id": "LAB-X009",
+  "origin": "synthetic",
+  "start": "2026-01-14T16:00:00Z",
+  "end": "2026-01-14T16:20:00Z",
+  "cutoff": "2026-01-14T16:21:00Z",
+  "hosts": [
+    "LAB-WS-09",
+    "LAB-KIOSK-09"
+  ],
+  "coverage": {
+    "LAB-WS-09": {
+      "1": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ],
+      "3": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ],
+      "22": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ]
+    },
+    "LAB-KIOSK-09": {
+      "1": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ],
+      "3": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ],
+      "22": [
+        "2026-01-14T16:00:00Z",
+        "2026-01-14T16:20:00Z"
+      ]
+    }
+  },
+  "alert": {
+    "host": "LAB-WS-09",
+    "record_id": 102,
+    "parent": "C:\\Program Files\\ExampleStaffing\\Updater.exe",
+    "image": "C:\\ProgramData\\ExampleStaffing\\CheckWorker.exe"
+  },
+  "change_lookup": {
+    "id": "LOOKUP-009",
+    "origin": "simulated",
+    "complete": true,
+    "available_at": "2026-01-14T16:18:00Z",
+    "authority": "Change desk"
+  },
+  "tickets": [
+    {
+      "id": "CHG-009",
+      "origin": "simulated",
+      "status": "approved",
+      "host": "LAB-WS-09",
+      "user": "LAB\\deploy-svc",
+      "parent": "C:\\Program Files\\ExampleStaffing\\Updater.exe",
+      "image": "C:\\ProgramData\\ExampleStaffing\\CheckWorker.exe",
+      "package_sha256": "0cd4dc0d5e2cf57b3a78c4c11a0c027dc400f695f06c01bb9b4c1184d96c5383",
+      "available_at": "2026-01-14T15:30:00Z",
+      "start": "2026-01-14T15:50:00Z",
+      "end": "2026-01-14T16:15:00Z"
+    }
+  ],
+  "packages": [
+    {
+      "id": "PKG-009",
+      "origin": "simulated",
+      "ticket_id": "CHG-009",
+      "host": "LAB-WS-09",
+      "package_sha256": "0cd4dc0d5e2cf57b3a78c4c11a0c027dc400f695f06c01bb9b4c1184d96c5383",
+      "available_at": "2026-01-14T16:03:00Z",
+      "authority": "Release records"
+    }
+  ],
+  "destination_reference": {
+    "id": "NET-009",
+    "origin": "simulated",
+    "ip": "192.0.2.44",
+    "port": 443,
+    "available_at": "2026-01-14T15:45:00Z",
+    "authority": "Network service owner"
+  },
+  "events": [
+    {
+      "Computer": "LAB-WS-09",
+      "Provider": "Microsoft-Windows-Sysmon",
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "EventID": 1,
+      "EventRecordID": 103,
+      "UtcTime": "2026-01-14T16:04:30Z",
+      "available_at": "2026-01-14T16:04:30Z",
+      "origin": "synthetic",
+      "ProcessGuid": "00000000-0000-0000-0000-000000000065",
+      "Image": "C:\\Program Files\\ExampleStaffing\\Updater.exe",
+      "User": "LAB\\deploy-svc"
+    },
+    {
+      "Computer": "LAB-WS-09",
+      "Provider": "Microsoft-Windows-Sysmon",
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "EventID": 1,
+      "EventRecordID": 102,
+      "UtcTime": "2026-01-14T16:05:00Z",
+      "available_at": "2026-01-14T16:05:00Z",
+      "origin": "synthetic",
+      "ProcessGuid": "00000000-0000-0000-0000-000000000066",
+      "Image": "C:\\ProgramData\\ExampleStaffing\\CheckWorker.exe",
+      "User": "LAB\\deploy-svc",
+      "ParentProcessGuid": "00000000-0000-0000-0000-000000000065",
+      "Hashes": "0cd4dc0d5e2cf57b3a78c4c11a0c027dc400f695f06c01bb9b4c1184d96c5383"
+    },
+    {
+      "Computer": "LAB-WS-09",
+      "Provider": "Microsoft-Windows-Sysmon",
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "EventID": 1,
+      "EventRecordID": 101,
+      "UtcTime": "2026-01-14T16:04:00Z",
+      "available_at": "2026-01-14T16:04:00Z",
+      "origin": "synthetic",
+      "ProcessGuid": "00000000-0000-0000-0000-000000000065",
+      "Image": "C:\\Program Files\\ExampleStaffing\\Updater.exe",
+      "User": "LAB\\deploy-svc"
+    },
+    {
+      "Computer": "LAB-KIOSK-09",
+      "Provider": "Microsoft-Windows-Sysmon",
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "EventID": 1,
+      "EventRecordID": 201,
+      "UtcTime": "2026-01-14T16:02:00Z",
+      "available_at": "2026-01-14T16:02:00Z",
+      "origin": "synthetic",
+      "ProcessGuid": "00000000-0000-0000-0000-0000000000c9",
+      "Image": "C:\\Program Files\\ExampleCommon\\Status.exe",
+      "User": "LAB\\deploy-svc"
+    }
+  ]
+}

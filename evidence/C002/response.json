@@ -1,0 +1,69 @@
+{
+  "case_id": "C002",
+  "checks": {
+    "authorization": true,
+    "finance_health": true,
+    "gap_review": false,
+    "observed_rescope": false,
+    "receipt": true
+  },
+  "lifecycle": "open",
+  "outstanding": [
+    {
+      "check": "observed_rescope",
+      "due": "2026-01-14T16:32:00Z",
+      "owner": "Verification analyst"
+    },
+    {
+      "check": "gap_review",
+      "due": "2026-01-14T16:32:00Z",
+      "owner": "Incident lead"
+    }
+  ],
+  "rescope": {
+    "counts": {
+      "match": 0,
+      "nonmatch": 2,
+      "unknown": 1
+    },
+    "cutoff_utc": "2026-01-14T16:31:00.000000Z",
+    "fully_covered": 2,
+    "hosts": [
+      {
+        "classification": "nonmatch",
+        "evidence_ids": [],
+        "host": "LAB-FIN-01",
+        "missing_image_fields": false,
+        "observed": true,
+        "process_coverage": true
+      },
+      {
+        "classification": "nonmatch",
+        "evidence_ids": [],
+        "host": "LAB-FIN-02",
+        "missing_image_fields": false,
+        "observed": true,
+        "process_coverage": true
+      },
+      {
+        "classification": "unknown",
+        "evidence_ids": [],
+        "host": "LAB-FIN-03",
+        "missing_image_fields": false,
+        "observed": false,
+        "process_coverage": false
+      }
+    ],
+    "indicator": "c:\\programdata\\examplefinance\\checkworker.exe",
+    "indicator_type": "normalized-image-path",
+    "observed": 2,
+    "original_image": "C:\\ProgramData\\ExampleFinance\\CheckWorker.exe",
+    "query": "scope/v1",
+    "requested": 3,
+    "window_end_utc": "2026-01-14T16:30:00.000000Z",
+    "window_start_utc": "2026-01-14T16:24:00.000000Z"
+  },
+  "residual_risk_owner": "Incident lead",
+  "status": "verification-pending",
+  "verification_origin": "simulated"
+}

@@ -1,0 +1,16 @@
+{
+  "evidence_origin": "synthetic",
+  "export_id": "practice-a",
+  "event": {
+    "Provider": "Microsoft-Windows-Sysmon",
+    "Channel": "Microsoft-Windows-Sysmon/Operational",
+    "Computer": "LAB-FIN-07",
+    "EventID": 1,
+    "EventRecordID": 704,
+    "UtcTime": "2026-01-14T16:42:11Z",
+    "ProcessGuid": "{15000000-0000-4000-8000-000000000704}",
+    "ParentProcessGuid": "{15000000-0000-4000-8000-000000000701}",
+    "Image": "C:\\ProgramData\\ExampleFinance\\CheckWorker.exe",
+    "User": "LAB\\deploy-svc"
+  }
+}

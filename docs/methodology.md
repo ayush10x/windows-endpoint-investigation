@@ -1,0 +1,37 @@
+# Replay contract
+
+Policy and scenario design registered before fixture generation and implementation. The frozen contract is preserved [separately](../evaluation/methodology-at-freeze.md). Time bounds and owners are on the fictional scenario clock.
+
+## Record identity and time
+
+JSON v1 carries case/export identifiers, inventory, coverage, selected record identity, process pattern, separate fictional change and destination references, and a list of Sysmon-shaped records. The manifest maps each case to exact bytes, source/export, origin, host inventory and channel state. This version accepts the synthetic contract only. A real export requires reviewed field mapping and acquisition evidence first.
+
+| Raw field | Meaning and handling |
+|---|---|
+| `Computer`, `Provider`, `Channel`, `EventRecordID` | Together with export ID, identify a row. Host matching is exact against inventory labels. Provider/channel are fixed to the Sysmon export. |
+| `EventID` | 1 process creation, 3 network connection, 22 DNS query. |
+| `UtcTime`, `available_at` | Preserve original offset-bearing time and normalize to UTC. Availability is separately modeled and inclusive at cutoff. A timezone-free, invalid timestamp, or arrival preceding event time fails explicitly. |
+| `ProcessGuid`, `ParentProcessGuid` | Normalize to canonical GUID. Missing GUID explicitly prevents the applicable join. PID is outside the schema. |
+| `Image`, `User`, `Hashes` | Image and account remain original. Image predicate uses ASCII lowercase exact absolute drive path with slash normalization. No basename, path traversal, symlink or environment expansion. A fictional SHA-256 image identifier is compared independently for package provenance. |
+| `DestinationIp`, `DestinationPort`, `QueryName` | Optional evidence only from the relevant connection or DNS record. Addresses and names are inert. DNS does not establish a connection. |
+| `origin` | Synthetic for each row. Separate ticket, reference, approval and action records are explicitly simulated. |
+
+Each normalized row keeps the original time and event fields, evidence ID, canonical row digest, and zero-based original JSON array locations. Identical deliveries combine locators. Conflicts under the same export/host/provider/channel/record identity fail. Separate IDs stay separate, even when GUIDs match. Parse limits and exact schema checks reject malformed inputs; command lines are outside the selected schema. Fixture and learner hashes are separate.
+
+## Correlation and scope
+
+- Event window is `[start,end)` in UTC and records must be available by decision cutoff. Parent is unique, same export/host/stream, GUID-linked, strictly earlier and at most five minutes before the child. Equal times and inverted order do not support a link. The fictional clock has no skew correction. Review possible skew or gaps rather than guessing. The bounds constrain observation, not actual process lifetime.
+- Network/DNS is associated by same export/host/stream and child GUID at or after child creation and before the query end. Record presence, covered zero, or telemetry unknown separately by EID. Coverage must span the entire relevant interval for a zero. A covered zero describes records returned as of the cutoff. Sensor coverage does not certify collector delivery completeness. When delivery uncertainty is material, request collector confirmation or wait for a documented delivery watermark.
+- Scope is a separate predicate over the alert image and EID 1. Inventory is the requested population. A hit establishes a match even with partial coverage. A nonmatch needs full coverage and a cutoff reaching the end of the requested interval. Otherwise classify unknown. Report both covered and observed endpoints, and retain evidence IDs. A hit does not confer scope authorization.
+
+## Decisions and split
+
+Baseline observes process only. A verified matching chain triggers review. A resolved nonmatching chain yields no-trigger. An unresolved chain yields unknown. The context model evaluates the same case and cutoff:
+
+1. Approved closure needs a reproduced trigger, one approved deployment reference in scope (host, user, time, parent and image), and one independent package verification matching the approved package digest and observed image digest by cutoff. A conflicting independent destination observation blocks closure.
+2. Escalate when the trigger is reproduced, a simulated authoritative change lookup is complete without applicable approval, and the child's observed EID 3 destination exactly matches a separate fictional destination exclusion reference. A ticket disagreement alone is insufficient.
+3. Pending covers remaining cases, with explicit reason codes and an evidence owner/deadline. An observed process or connection alone establishes neither compromise nor actual finance impact.
+
+Severity estimates plausible workflow impact, priority/urgency governs check-in, confidence describes the quality of the evidence for the disposition. Lifecycle and response exercise state are independent of the policy. A later cutoff creates a separately saved result. Historical replay retains the original cutoff and files.
+
+Development includes the matched update, wrong-host and missing-context counterparts in one family, plus separate ambiguity, time and trigger cases. Three reserved local families have independent scenarios and are non-blind. Expected routes stay in a scorer-only input. Both prediction files are pinned before scoring. Interpret per-case results and counts as scenario coverage. The independent peer may use the separate holder protocol.
