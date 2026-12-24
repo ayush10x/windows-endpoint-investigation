@@ -80,7 +80,12 @@ def digest(value):
 
 def instant(value):
     require(isinstance(value, str) and STAMP.fullmatch(value), 'timestamp requires explicit UTC offset')
-    return datetime.fromisoformat(value).astimezone(timezone.utc)
+    try:
+        resolved = datetime.fromisoformat(value).astimezone(timezone.utc)
+    except OverflowError as exc:
+        raise ValueError('timestamp outside supported UTC year range 0002–9998') from exc
+    require(2 <= resolved.year <= 9998, 'timestamp outside supported UTC year range 0002–9998')
+    return resolved
 
 
 def utc(value):
@@ -107,7 +112,17 @@ def interval(start, end):
 
 def deployment(case):
     lookup = case['change_lookup']
-    shape(lookup, 'id origin complete available_at authority')
+    fields = 'id origin complete available_at authority'
+    if case['version'] == 2:
+        shape(lookup, fields + ' result_ref scope')
+        identifier(lookup['result_ref'])
+        lookup_scope = lookup['scope']
+        shape(lookup_scope, 'host user start end')
+        require(lookup_scope['host'] in case['hosts'], 'change lookup host outside inventory')
+        text(lookup_scope['user'])
+        interval(lookup_scope['start'], lookup_scope['end'])
+    else:
+        shape(lookup, fields)
     require(type(lookup['complete']) is bool, 'lookup completeness must be Boolean')
     records = [lookup]
     for ticket in case['tickets']:
@@ -145,7 +160,7 @@ def deployment(case):
 def normalize(case):
     shape(case, 'version case_id export_id origin start end cutoff hosts coverage alert change_lookup '
                 'tickets packages destination_reference events')
-    require(type(case['version']) is int and case['version'] == 1 and case['origin'] == 'synthetic',
+    require(type(case['version']) is int and case['version'] in (1, 2) and case['origin'] == 'synthetic',
             'unsupported version or source origin')
     identifier(case['case_id'])
     identifier(case['export_id'])
@@ -220,21 +235,28 @@ def normalize_event(event, export, hosts, offset):
     )
 
 
-def read_cases(path, selected=None, explicit_input=None):
-    manifest_bytes = raw_bytes(path)
-    reader = csv.DictReader(manifest_bytes.decode('utf-8').splitlines(), strict=True)
+def manifest_rows(raw):
+    reader = csv.DictReader(raw.decode('utf-8').splitlines(), strict=True)
     require(reader.fieldnames == MANIFEST_FIELDS, 'manifest header does not match schema')
-    ids, families = set(), {}
-    bundles = {}
+    rows = {}
+    families = {}
     for row in reader:
         require(set(row) == set(MANIFEST_FIELDS) and all(row.values()), 'incomplete manifest row')
         case_id = identifier(row['case_id'])
         family = identifier(row['family_id'])
-        require(case_id not in ids, 'duplicate case ID')
-        ids.add(case_id)
+        require(case_id not in rows, 'duplicate case ID')
         split = row['split']
         require(split in ('development', 'reserved-local', 'independent'), 'unsupported split')
         require(families.setdefault(family, split) == split, 'case family crosses a split')
+        rows[case_id] = row
+    require(bool(rows), 'manifest has no cases')
+    return rows
+
+
+def read_cases(path, selected=None, explicit_input=None):
+    manifest_bytes = raw_bytes(path)
+    bundles = {}
+    for case_id, row in manifest_rows(manifest_bytes).items():
         if selected and selected != case_id:
             continue
         require(row['fixture_path'] == case_id + '.json', 'fixture filename must match case ID')

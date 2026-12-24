@@ -3,20 +3,32 @@
   "checks": {
     "authorization": true,
     "finance_health": true,
+    "finance_preflight": true,
     "gap_review": false,
     "observed_rescope": false,
     "receipt": true
   },
+  "execution_eligible": true,
+  "finance_recovery": null,
+  "handoff": {
+    "approval_due_utc": "2026-01-14T16:31:00.000000Z",
+    "escalation_owner": "Incident lead",
+    "verification_due_utc": "2026-01-14T16:32:00.000000Z"
+  },
   "lifecycle": "open",
   "outstanding": [
     {
+      "action": "Get missing process coverage and repeat bounded scope",
       "check": "observed_rescope",
-      "due": "2026-01-14T16:32:00Z",
+      "due": "2026-01-14T16:32:00.000000Z",
+      "overdue_to": "Incident lead",
       "owner": "Verification analyst"
     },
     {
+      "action": "Record an evidence-linked destination disposition",
       "check": "gap_review",
-      "due": "2026-01-14T16:32:00Z",
+      "due": "2026-01-14T16:32:00.000000Z",
+      "overdue_to": "Incident lead",
       "owner": "Incident lead"
     }
   ],

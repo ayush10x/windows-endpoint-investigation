@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "case_id": "C003",
   "export_id": "LAB-X003",
   "origin": "synthetic",
@@ -45,7 +45,14 @@
     "origin": "simulated",
     "complete": true,
     "available_at": "2026-01-14T16:18:00Z",
-    "authority": "Change desk"
+    "authority": "Change desk",
+    "result_ref": "CHANGE-SEARCH-C003",
+    "scope": {
+      "host": "LAB-FIN-01",
+      "user": "LAB\\deploy-svc",
+      "start": "2026-01-14T16:00:00Z",
+      "end": "2026-01-14T16:20:00Z"
+    }
   },
   "tickets": [
     {

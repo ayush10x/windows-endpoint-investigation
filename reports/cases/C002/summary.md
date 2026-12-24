@@ -16,6 +16,8 @@
 
 The scope is limited to the 16:00–16:20 UTC observed window. LAB-FIN-01 and LAB-FIN-02 matched; LAB-FIN-03 coverage is unknown. [Executed scope table](../../../evidence/C002/scope.json).
 
+**Cross-host comparison:** LAB-FIN-01 record 102 and LAB-FIN-02 record 202 share the same child path and observed SHA-256. CHG-002 covers LAB-FIN-02 only. EID 3 record 105 supplies the corroborating connection on LAB-FIN-01 and supports escalating that host. [Raw events and change records](../../../fixtures/C002.json) · [Executed network query](../../../evidence/C002/network.json)
+
 **Assessment:** High workflow severity, urgent routing and moderate confidence in escalation based on corroborated activity and the impact of a possible finance-close disruption. An approved rollout is plausible because LAB-FIN-02 has the same process path and is listed on the ticket. The change desk search covers the alert host and finds no applicable approval. The same-process connection to the independently listed destination raises the case above a scope mismatch alone. The fictional asset supports the end-of-day finance close. Actual service disruption and data exposure are unknown in replay.
 
 **Next action:** Incident lead decides by 16:31 UTC on the one-host fictional containment recommendation for LAB-FIN-01. Finance service owner owns the standby close workflow. Verification analyst must resolve the unknown host and report back by 16:32 UTC. See the [manager memo](../../escalation/manager-memo.md).

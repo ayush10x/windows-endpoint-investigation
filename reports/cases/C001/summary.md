@@ -18,4 +18,6 @@ The scope is limited to the 16:00–16:20 UTC observed window. LAB-FIN-01 and LA
 
 **Next action:** Change desk retains the approval and package verification with the case. The scenario check-in is 16:31 UTC. Reopen if the release record is challenged or new evidence shows an out-of-scope host, time or package.
 
+**Separate follow-up:** LAB-FIN-01 record 202 and the approved LAB-FIN-02 record 102 show the same child path and observed SHA-256. CHG-001 applies only to LAB-FIN-02. The **Change desk** must verify LAB-FIN-01 deployment scope by **16:31 UTC**. The **Endpoint evidence owner** must collect or confirm LAB-FIN-03 process coverage by **16:32 UTC**. Keep both follow-ups open. [Raw observations](../../../fixtures/C001.json) · [Scope evidence](../../../evidence/C001/scope.json)
+
 [Evidence and audit appendix](appendix.md) · [Source coverage and permission](../../../docs/sources.md) · Synthetic events and simulated context.

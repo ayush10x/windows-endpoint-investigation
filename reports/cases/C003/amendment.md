@@ -1,8 +1,10 @@
 # C003 · later-cutoff amendment
 
-| Revision | Scenario cutoff | Route | Basis |
-|---|---|---|---|
-| 1 | 14 January 2026, 16:21 UTC | pending-evidence | Link proven, ticket applies to another host, EID 3/22 unavailable. [Original context](../../../evidence/context.json) |
-| 2 | 14 January 2026, 16:24 UTC | escalate | Modeled receipt of EID 3/22 became available. The connection is on the same host and child GUID and matches NET-003. [Amended context](../../../evidence/C003/amended-context.json) · [amended network](../../../evidence/C003/amended-network.json) |
+## Decision record
 
-Revision 1 remains the scored decision. Revision 2 is a separate local replay, not an independent evaluation case. Endpoint evidence owner escalates the amended observation to the simulated incident lead and keeps the investigation open. Next scenario check-in is 16:34 UTC. No response exercise was performed for this amendment.
+| Revision | Scenario cutoff (UTC) | Route | Owner | Check-in (UTC) | Basis |
+|---|---|---|---|---|---|
+| 1 | 2026-01-14T16:21:00.000000Z | pending-evidence | Endpoint evidence owner | 2026-01-14T16:31:00.000000Z | Link proven, change ticket applies to another host, and EID 3/22 were unavailable. [Original decision](../../../evidence/context.json) |
+| 2 | 2026-01-14T16:24:00.000000Z | escalate | Incident lead | 2026-01-14T16:34:00.000000Z | EID 3/22 arrived. The linked connection matches NET-003. [Amended decision](../../../evidence/C003/amended-context.json) · [Network evidence](../../../evidence/C003/amended-network.json) |
+
+Revision 1 remains the scored decision. Revision 2 is a separately replayed amendment. The incident lead receives the amended observation and the investigation remains open. No simulated response record is associated with this amendment.

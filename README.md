@@ -2,11 +2,13 @@
 
 An updater launches an unusual child on a fictional finance workstation. This SOC L1 work sample shows how to decide whether to close as an approved update, request evidence, or escalate a scoped response for approval.
 
-**Local result:** Nine synthetic scenarios replayed, including three non-blind reserve cases. The context policy matched all nine authored expectations. The main escalation stays open in the fictional verification exercise.
+**Main case:** Two endpoints match the child image path and one has unknown coverage. The evidence supports recommending simulated containment for LAB-FIN-01 only. The exercise remains open while coverage and destination evidence are unresolved.
+
+**Local result:** The context policy matched all nine authored synthetic scenarios, including three non-blind reserve cases.
 
 **Limit:** Real Sysmon export, blind evaluation and independent human replay are pending.
 
-[Escalation case](reports/cases/C002/summary.md) · [Offline replay](docs/runbook.md) · [90-second walkthrough](demo/walkthrough.md)
+[Escalation case](reports/cases/C002/summary.md) · [Offline replay](docs/runbook.md) · [90-second walkthrough script](demo/walkthrough.md)
 
 ## Evidence and results
 

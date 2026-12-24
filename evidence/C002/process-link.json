@@ -2,7 +2,7 @@
   "child_evidence_id": "LAB-X002:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102",
   "cutoff_utc": "2026-01-14T16:21:00.000000Z",
   "export_id": "LAB-X002",
-  "input_sha256": "91510255b4dceb7f384465191feaa140687c1c0bbd07f24a973668aa79361ee7",
+  "input_sha256": "a865061c28a31dca67db8774a7529536a694a97c7a2f4395bc608abd07b037df",
   "parent_candidates": [
     "LAB-X002:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101"
   ],

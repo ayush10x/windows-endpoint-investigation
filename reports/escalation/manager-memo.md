@@ -8,17 +8,26 @@
 
 **Exercise verification:** `verification-pending`
 
-**Initial decision at 16:21 UTC.** Urgent request for the incident lead to decide by 16:31 UTC whether to authorize simulated isolation of LAB-FIN-01. The [alert summary](../cases/C002/summary.md) and [case appendix](../cases/C002/appendix.md) document the evidence available as of 16:21 UTC on 14 January 2026.
+**Approval deadline:** `2026-01-14T16:31:00.000000Z`
 
-The updater created a child on LAB-FIN-01, and that child recorded a connection to the destination listed by the fictional Network service owner. The approved deployment references LAB-FIN-02. The separate scope query found the path on two hosts and could not establish coverage for LAB-FIN-03. [Initial scope](../../evidence/C002/scope.json)
+**Verification deadline:** `2026-01-14T16:32:00.000000Z`
 
-The lab asset represents the end-of-day finance close workstation. Current workflow disruption, exposure and compromise are unknown. The fictional risk is interruption of the close or continuing unexpected endpoint activity. A read-only request alone leaves the corroborated activity unresolved during the decision window. Recommend one-host isolation in the exercise with a standby close workflow. A wider intervention exceeds the evidence, and the second match needs separate validation.
+**Initial decision at 16:21 UTC.** Request incident lead approval for simulated isolation of LAB-FIN-01 only. CHG-002 covered LAB-FIN-02. EID 3 record 105 connects the selected LAB-FIN-01 child to the destination recorded in NET-002. The path query found two hosts with matching child images and one host with unknown coverage. [Alert summary](../cases/C002/summary.md) · [Case appendix](../cases/C002/appendix.md) · [Initial scope](../../evidence/C002/scope.json)
+
+The asset represents end-of-day finance close. Workflow disruption, exposure and compromise are unknown. A read-only request alone leaves the unexpected activity unresolved during the decision window. Any simulated isolation requires the Finance service owner to demonstrate that LAB-FIN-STANDBY can complete and reconcile the finance close before execution. Hold the exercise if readiness is missing, late or failed. The second path match needs a separate check and does not widen the simulated authorization.
 
 | Role | Scenario responsibility |
 |---|---|
-| Incident lead | Authorizes the exact target, action and operator with an expiry. Accepts any residual risk after verification or keeps case open. |
-| Endpoint operator | Records fictional receipt linked to the authorization, target, action and execution time. |
-| Finance service owner | Verifies finance close on the standby workstation and owns service continuity. |
-| Verification analyst | Re-runs the bounded path query after the receipt. Compares receipt, fallback and scope against their owner or source. Reports at 16:32 UTC. |
+| Incident lead | Approve the exact simulated target, action and operator by the approval deadline. Set an expiry and own residual risk or recovery decisions. |
+| Endpoint operator | Verify preflight and document the simulated receipt against the authorization, target, action and execution time. |
+| Finance service owner | Prove standby readiness before the action and verify finance close afterward. If the post-action check fails, invoke the fictional finance continuity plan and request a rollback decision from the incident lead. |
+| Verification analyst | Repeat the bounded path query after the receipt, obtain missing coverage and report by the verification deadline. |
 
-**Post-receipt review at 16:31 UTC.** The fictional receipt matches the approved host and the standby health check passed. The 16:24–16:30 UTC scope repeat has two covered nonmatches and one unknown (LAB-FIN-03). Keep open. Verification analyst obtains coverage and repeats the scope check. Incident lead evaluates the unresolved destination evidence by the same check-in. Close the exercise only after exact receipt and health verification, complete scope and accepted gap review. Reopen for a mismatched receipt, failed finance fallback, new hit, lost coverage or new corroboration. [Fictional approval, receipt and health records](exercise.json) · [executed verification](../../evidence/C002/response.json)
+**Post-receipt review at 16:31 UTC.** The standby readiness, receipt and post-action health evidence passed. The repeat query has two covered nonmatches and one unknown, LAB-FIN-03, in the 16:24–16:30 UTC window. Keep the case open. Closing the exercise requires complete scope plus a dated incident-lead disposition tied to the original connection, the destination reference and new supporting evidence or explicit risk acceptance. Reopen for an invalid receipt, failed standby checks, a new hit, lost coverage or new corroboration. [Exercise record](exercise.json) · [Executed verification](../../evidence/C002/response.json)
+
+## Outstanding verification
+
+| Check | Owner | Due (UTC) | Action | Escalate overdue to |
+|---|---|---|---|---|
+| observed_rescope | Verification analyst | 2026-01-14T16:32:00.000000Z | Get missing process coverage and repeat bounded scope | Incident lead |
+| gap_review | Incident lead | 2026-01-14T16:32:00.000000Z | Record an evidence-linked destination disposition | Incident lead |

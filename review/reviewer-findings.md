@@ -28,3 +28,14 @@ Artifact retesting used the [pinned release policy](../evaluation/policy-pin.sha
 | CISO-01/03 | Initial lead ask was mixed with later fictional receipt; narrower scope and unknown impact were supported. | Memo now separates initial 16:21 review and later 16:31 exercise. Exact receipt and fallback pass while the case stays open for re-scope and gap review. | PASS for fictional decisions |
 | CISO-04 · high | Canonical response was checked independently of the summary and memo status. | Both case documents use checked response status. Altering either to verified-simulated is rejected. Reviewer reran 20 tests successfully. | PASS after reviewer retest |
 | CISO-02 | Permission and stages needed an explicit local/synthetic release boundary. | Source page and active manifest record fixture publication scope. Original manifest remains in the pre-implementation freeze; route predictions and score ledger remained identical. | PASS for source disclosure · see separate privacy and public checks |
+
+## Release hardening follow-up
+
+| Finding | Change | Retest |
+|---|---|---|
+| Child process GUID shared by two creation rows | Preserve candidate IDs and withhold network attribution. Keep a route that requires that evidence pending. | A second local creation blocks the C002 escalation in the regression variant. Duplicate delivery and a matching off-host GUID preserve the valid route. |
+| Unscoped change lookup | Record the searched host, account, interval and result reference. Keep unscoped legacy inputs pending when the lookup is needed. | Wrong host, account and interval all remain pending despite a linked connection. |
+| Free-text simulated closure and missing preflight | Require a dated, linked destination disposition and standby readiness before fictional execution. Assign recovery when post-action health fails. | Placeholder and unrelated evidence leave the case open. Valid corroboration or typed risk acceptance permits simulated closure only after the other checks pass. |
+| Incomplete release pins and unchecked amendment prose | Require exact pin inventories, frozen manifest invariants, and agreement with the canonical amendment and response handoff. | Missing, altered, duplicated and unrelated entries fail. Changing the amendment route, times or owner and changing response owners or deadlines also fail. |
+| Unclear indicator and handoff scope | Document that host scope uses the observed child image. Surface matching path and digest separately from approval. Give C001 follow-ups and C002 verification deadlines explicit owners. | C006 and missing-child checks cover indicator selection. The C002 memo reconciles to the generated response. |
+| First-screen result and outside checks | Put C002 scope and single-host recommendation in the first screen and identify the walkthrough as a script. | Local links checked. Timed cold read, unbriefed peer replay, independently held cases and an authorized real export remain pending. |

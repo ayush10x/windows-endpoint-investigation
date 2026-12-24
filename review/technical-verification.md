@@ -8,8 +8,8 @@ Offline replay and validation commands are in the [runbook](../docs/runbook.md).
 | Full replay | `replay: wrote 38 files`; both policy JSON files equal the published evidence snapshots byte for byte |
 | Scoring | `scored 9 frozen case predictions`; generated CSV and result JSON equal the published files |
 | Exercise replay | `response: wrote 1 files`; C002 evidence exercise status verification-pending |
-| Validation | `validate: wrote 39 files`; 9 cases, 7 required reports, 14 standard snapshots plus separate response and amendment comparisons |
-| Unittest | `Ran 20 tests` · `OK`; input integrity, process and scope edges, response and stale report cases |
+| Validation | `validate: wrote 39 files`; 9 cases, 8 required reports, 14 standard snapshots plus separate response and amendment comparisons |
+| Unittest | `Ran 28 tests` · `OK`; added coverage for ambiguous child creation, change-search scope, finance preflight, evidence-backed closure, checksum inventories and amended report claims |
 
 ## Material implementation checks
 
@@ -21,8 +21,15 @@ Reviewer mutation retests changed scope counts, owner, the C002 exercise state i
 
 ## Staged tree and history review
 
-Reviewed only the new standalone project. Staged contents contain source, tests, documentation, synthetic fixtures and their derived outputs. The release screen checks path boundaries, ignored files, binary/credential file suffixes, private-key blocks, common token prefixes, local user paths and email addresses in committed content. Screening is limited to these patterns and the reviewed project bytes.
+Reviewed the staged source, tests, documentation, synthetic fixtures and derived outputs. The release screen checks path boundaries, ignored files, binary/credential file suffixes, private-key blocks, common token prefixes, local user paths and email addresses in committed content. Screening is limited to these patterns and the reviewed project bytes.
 
 ## Public access check
 
 Unauthenticated requests returned HTTP 200 for the repository, [escalation case](../reports/cases/C002/summary.md), [replay instructions](../docs/runbook.md) and [walkthrough](../demo/walkthrough.md). Independent human replay and the timed-reader check remain pending.
+
+## Hardening regressions
+
+- A second distinct process creation with the same local GUID causes the network attribution to be marked ambiguous. Identical event deliveries and off-host GUID matches leave the unique attribution intact.
+- A complete change search for the wrong host, account or interval keeps the decision pending, even when connection evidence is available.
+- Missing, failed or late standby readiness prevents a valid simulated receipt. A failed post-action health check assigns recovery owners. Complete scope plus a generic gap note still leaves the case open.
+- An empty checksum inventory, duplicate or unexpected pin, or altered artifact fails validation. The archived case IDs, family, split and fixture digests must agree with the release manifest. The amendment's route, both UTC fields and owner and the memo's outstanding tasks are checked against replay.
