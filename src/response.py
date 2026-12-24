@@ -8,11 +8,11 @@ def modeled(entry, fields):
             and set(fields.split()) <= entry.keys())
 
 
-def supported_gap(case, rows, child, decision, receipt, review, support, scope_cutoff, handoff):
+def verified_gap_disposition(case, rows, child, decision, receipt, review, support, scope_cutoff, handoff):
     fields = 'id receipt_id accepted_by status support_id reference_id connection_evidence_id utc'
     if not modeled(review, fields) or not modeled(
             support, 'id kind source host receipt_id reference_id connection_evidence_id conclusion utc'):
-        return False
+        return None
     destination = case['destination_reference']
     connection_id = review['connection_evidence_id']
     expected = {
@@ -20,16 +20,18 @@ def supported_gap(case, rows, child, decision, receipt, review, support, scope_c
         'risk-accepted': ('risk-acceptance', handoff['lead'], 'residual-risk-accepted'),
     }.get(review['status'])
     if expected is None or not {destination['id'], connection_id} <= set(decision['evidence_ids']):
-        return False
+        return None
     valid_connection = any(
         row['evidence_id'] == connection_id and row['EventID'] == 3 and row['export_id'] == case['export_id']
         and row['Computer'] == child['Computer'] and row['process_guid'] == child['process_guid']
         and (row.get('DestinationIp'), row.get('DestinationPort')) == (destination['ip'], destination['port'])
         for row in rows)
     support_id = identifier(support['id'])
-    return (
+    review_id = identifier(review['id'])
+    supported = (
         valid_connection
         and support_id not in decision['evidence_ids']
+        and review_id not in {support_id, receipt['id'], *decision['evidence_ids']}
         and (review['receipt_id'], review['reference_id'], review['support_id'], review['accepted_by'])
         == (receipt['id'], destination['id'], support_id, handoff['lead'])
         and (support['host'], support['receipt_id'], support['reference_id'], support['connection_evidence_id'])
@@ -39,6 +41,14 @@ def supported_gap(case, rows, child, decision, receipt, review, support, scope_c
         and scope_cutoff <= instant(review['utc']) <= instant(handoff['next_check'])
     )
 
+    if not supported:
+        return None
+    return dict(status=review['status'], review_id=review_id, reviewed_by=review['accepted_by'],
+                reviewed_at_utc=utc(instant(review['utc'])), support_id=support_id, support_type=support['kind'],
+                support_source=support['source'], support_conclusion=support['conclusion'],
+                connection_evidence_id=connection_id, destination_reference_id=destination['id'],
+                receipt_id=receipt['id'])
+
 
 def verify(case, rows, child, decision, drill, input_hash):
     shape(drill, 'origin case_id recommendation authorization receipt health rescope gap_review',
@@ -46,7 +56,11 @@ def verify(case, rows, child, decision, drill, input_hash):
     require(drill['origin'] == 'simulated' and drill['case_id'] == case['case_id'] == decision['case_id']
             and decision['input_sha256'] == input_hash, 'invalid exercise record')
     handoff = drill['recommendation']
-    shape(handoff, 'id host action lead operator service_owner verifier standby workflow approver_due next_check')
+    shape(handoff, 'id host action lead duty_manager change_owner operator service_owner verifier '
+                  'standby workflow approver_due next_check')
+    require(text(handoff['duty_manager']) != text(handoff['lead']),
+            'lead-owned overdue checks require a separate duty manager')
+    text(handoff['change_owner'])
     require(handoff['host'] == case['alert']['host'] and handoff['action'] == 'mock-host-isolation',
             'exercise recommendation outside scope')
     a, p, r, h, s, g = (drill.get(key) for key in ('authorization', 'preflight', 'receipt', 'health', 'rescope', 'gap_review'))
@@ -91,10 +105,12 @@ def verify(case, rows, child, decision, drill, input_hash):
             scope_result = scope(case, rows, child, start, end, scope_cutoff)
             observed = {entry['host']: entry['classification'] for entry in scope_result['hosts']}
             scope_ok = observed == s['classifications'] and all(value == 'nonmatch' for value in observed.values())
-    gaps_ok = bool(scope_ok and child and supported_gap(case, rows, child, decision, r, g, drill.get('gap_evidence'),
-                                                         scope_cutoff, handoff))
+    disposition = None
+    if scope_ok and child:
+        disposition = verified_gap_disposition(case, rows, child, decision, r, g, drill.get('gap_evidence'),
+                                               scope_cutoff, handoff)
     checks = dict(authorization=authorized, finance_preflight=readiness_ok, receipt=receipt_ok,
-                  finance_health=health_ok, observed_rescope=scope_ok, gap_review=gaps_ok)
+                  finance_health=health_ok, observed_rescope=scope_ok, gap_review=disposition is not None)
     tasks = {
         'authorization': (handoff['lead'], due, 'Decide on the exact one-host authorization'),
         'finance_preflight': (handoff['service_owner'], due, 'Hold execution until standby readiness is recorded'),
@@ -103,8 +119,18 @@ def verify(case, rows, child, decision, drill, input_hash):
         'observed_rescope': (handoff['verifier'], check_in, 'Get missing process coverage and repeat bounded scope'),
         'gap_review': (handoff['lead'], check_in, 'Record an evidence-linked destination disposition'),
     }
-    outstanding = [dict(check=key, owner=owner, due=utc(deadline), action=action, overdue_to=handoff['lead'])
+    def overdue_to(owner):
+        return handoff['duty_manager'] if owner == handoff['lead'] else handoff['lead']
+
+    outstanding = [dict(check=key, owner=owner, due=utc(deadline), action=action, overdue_to=overdue_to(owner))
                    for key, (owner, deadline, action) in tasks.items() if not checks[key]]
+    scope_followups = [
+        dict(host=host, owner=handoff['change_owner'], due=utc(check_in),
+             action='Validate deployment approval and evidence for this separate path match',
+             overdue_to=overdue_to(handoff['change_owner']))
+        for host, classification in sorted(decision['host_classifications'].items())
+        if host != handoff['host'] and classification == 'match'
+    ]
     recovery = None
     if receipt_ok and not health_ok:
         recovery = dict(owner=handoff['service_owner'], decision_owner=handoff['lead'], due=utc(check_in),
@@ -114,6 +140,7 @@ def verify(case, rows, child, decision, drill, input_hash):
                 status='verified-simulated' if complete else 'verification-pending',
                 lifecycle='closed-simulated' if complete else 'open',
                 handoff=dict(approval_due_utc=utc(due), verification_due_utc=utc(check_in),
-                             escalation_owner=handoff['lead']),
+                             escalation_owner=handoff['lead'], lead_overdue_owner=handoff['duty_manager']),
                 execution_eligible=readiness_ok, finance_recovery=recovery, outstanding=outstanding,
+                gap_disposition=disposition, scope_followups=scope_followups,
                 residual_risk_owner=handoff['lead'])

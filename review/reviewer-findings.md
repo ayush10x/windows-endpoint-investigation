@@ -22,11 +22,11 @@ Artifact retesting used the [pinned release policy](../evaluation/policy-pin.sha
 |---|---|---|---|
 | REC-02 | First screen explains the investigation and links to the case, replay and walkthrough. | Documented commands ran successfully and first-screen links resolved. | PASS for work sample · human cold read PENDING |
 | REC-03/05 | Script omitted incident lead’s open gap review; workload wording could blur a non-trigger. | Script now names both owners and estimates time. README says 6 of 7 cases with determinate trigger results; all first-screen links resolved. | PASS for script · recording PENDING |
-| SOC-A01/A03 | Analyst ran the test suite and reproduced the exact nine-row ledger in a clean copy. | Verified export/host, UTC, availability, baseline distinction and split pins. | PASS · independent holder BLOCKED |
+| SOC-A01/A03 | A clean-copy command-line retest reproduced the test suite and exact nine-row ledger. | Verified export/host, UTC, availability, baseline distinction and split pins. | PASS · independent holder BLOCKED |
 | SOC-A02 · medium follow-up | Bounded coverage can still produce a zero before a queued event reaches the collector. | Contract limits covered zero to records returned at cutoff; test shows C003’s delayed event appears at the later cutoff. | PASS for synthetic contract |
-| SOC-A04 · high | Disposable copy with false scope and amended route previously passed validation. | Required report paths and status/cutoff/owner/UTC/scope fields reconciled; replayed amendment compared byte for byte. Negative regressions reject drift. | PASS after reviewer retest |
+| SOC-A04 · high | Disposable copy with false scope and amended route previously passed validation. | Required report paths and status/cutoff/owner/UTC/scope fields reconciled; replayed amendment compared byte for byte. Negative regressions reject drift. | PASS after automated retest |
 | CISO-01/03 | Initial lead ask was mixed with later fictional receipt; narrower scope and unknown impact were supported. | Memo now separates initial 16:21 review and later 16:31 exercise. Exact receipt and fallback pass while the case stays open for re-scope and gap review. | PASS for fictional decisions |
-| CISO-04 · high | Canonical response was checked independently of the summary and memo status. | Both case documents use checked response status. Altering either to verified-simulated is rejected. Reviewer reran 20 tests successfully. | PASS after reviewer retest |
+| CISO-04 · high | Canonical response was checked independently of the summary and memo status. | Both case documents use checked response status. Altering either to verified-simulated is rejected. The earlier automated regression suite passed all 20 tests. | PASS after automated retest |
 | CISO-02 | Permission and stages needed an explicit local/synthetic release boundary. | Source page and active manifest record fixture publication scope. Original manifest remains in the pre-implementation freeze; route predictions and score ledger remained identical. | PASS for source disclosure · see separate privacy and public checks |
 
 ## Release hardening follow-up
@@ -39,3 +39,12 @@ Artifact retesting used the [pinned release policy](../evaluation/policy-pin.sha
 | Incomplete release pins and unchecked amendment prose | Require exact pin inventories, frozen manifest invariants, and agreement with the canonical amendment and response handoff. | Missing, altered, duplicated and unrelated entries fail. Changing the amendment route, times or owner and changing response owners or deadlines also fail. |
 | Unclear indicator and handoff scope | Document that host scope uses the observed child image. Surface matching path and digest separately from approval. Give C001 follow-ups and C002 verification deadlines explicit owners. | C006 and missing-child checks cover indicator selection. The C002 memo reconciles to the generated response. |
 | First-screen result and outside checks | Put C002 scope and single-host recommendation in the first screen and identify the walkthrough as a script. | Local links checked. Timed cold read, unbriefed peer replay, independently held cases and an authorized real export remain pending. |
+
+## Latest technical retest
+
+| Finding | Fix | Verification |
+|---|---|---|
+| Change lookup reference, authority and search timing were accepted without a source record | Require a linked, pinned simulated register receipt with exact scope, authority, timing and ticket results. | Missing, stale, untrusted, pre-event and contradictory receipts leave the case pending. |
+| Generic closed response did not preserve the verified outcome and support | Emit the closure disposition and its reviewed UTC time plus all related evidence IDs. | Successful resolution and accepted residual risk remain distinguishable in the response. |
+| Lead-owned action escalated back to the lead, and the second path match lacked a task | Route lead-owned overdue items to a Duty incident manager. Assign the separate deployment validation to the Change desk with a due time. | Release validation rejects a changed fallback role, task owner or deadline. |
+| A generated deadline could exceed the parser's supported year | Enforce the input year range on generated UTC timestamps. | Crossing into year 9999 fails cleanly. The last supported check-in round-trips. |

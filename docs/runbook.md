@@ -18,7 +18,7 @@ python3.13 -m unittest discover -s tests -v
 | `out/scope/C002/scope.json` | 3 requested, 2 observed and covered, 2 match, 0 nonmatch, 1 unknown |
 | `out/replay/baseline.json`, `context.json` | Shared manifest, 9 decisions each. C002 review → escalate; C001 closed-approved, C003 pending-evidence |
 | `out/replay/C002/network.json` | EID 3 record 105 and EID 22 record 106, separate evidence types |
-| `out/response/C002/response.json` | Authorization, standby preflight, receipt and finance health pass. Unknown re-scope and unresolved destination disposition leave the exercise open |
+| `out/response/C002/response.json` | Authorization, standby preflight, receipt and finance health pass. Unknown re-scope and unresolved destination disposition leave the exercise open. The output identifies the Duty incident manager for overdue lead-owned reviews and the Change desk for the separate LAB-FIN-02 task |
 | `out/validated/validation.json` | Verified input trace, complete pin inventories, amendment and handoff reconciliation |
 
 Use [the fixture map](../fixtures/manifest.csv) to match case and source IDs. Presence in an input file is distinct from availability at the cutoff. The normalized table includes late rows for provenance, while the executed query and decision show which rows were available.

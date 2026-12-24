@@ -9,7 +9,7 @@ Offline replay and validation commands are in the [runbook](../docs/runbook.md).
 | Scoring | `scored 9 frozen case predictions`; generated CSV and result JSON equal the published files |
 | Exercise replay | `response: wrote 1 files`; C002 evidence exercise status verification-pending |
 | Validation | `validate: wrote 39 files`; 9 cases, 8 required reports, 14 standard snapshots plus separate response and amendment comparisons |
-| Unittest | `Ran 28 tests` · `OK`; added coverage for ambiguous child creation, change-search scope, finance preflight, evidence-backed closure, checksum inventories and amended report claims |
+| Unittest | `Ran 32 tests` · `OK`; added coverage for ambiguous child creation, change-search scope, finance preflight, evidence-backed closure, checksum inventories and amended report claims |
 
 ## Material implementation checks
 
@@ -33,3 +33,10 @@ Unauthenticated requests returned HTTP 200 for the repository, [escalation case]
 - A complete change search for the wrong host, account or interval keeps the decision pending, even when connection evidence is available.
 - Missing, failed or late standby readiness prevents a valid simulated receipt. A failed post-action health check assigns recovery owners. Complete scope plus a generic gap note still leaves the case open.
 - An empty checksum inventory, duplicate or unexpected pin, or altered artifact fails validation. The archived case IDs, family, split and fixture digests must agree with the release manifest. The amendment's route, both UTC fields and owner and the memo's outstanding tasks are checked against replay.
+
+## Search receipt and handoff retest
+
+- Complete v3 search receipts must resolve to the approved fictional register and match the search window and returned ticket IDs. An early or stale result leaves the case pending.
+- The response distinguishes explained destination evidence from accepted residual risk. It carries the review and support record IDs for a completed disposition. The published exercise remains open.
+- Release validation verifies the separate deployment task and overdue routing. Simulated lead-owned timeouts go to the Duty incident manager.
+- Generated contextual deadlines use the same UTC year bounds as parsed input.

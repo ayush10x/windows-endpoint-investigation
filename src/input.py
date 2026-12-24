@@ -89,6 +89,7 @@ def instant(value):
 
 
 def utc(value):
+    require(2 <= value.year <= 9998, 'generated timestamp outside supported UTC year range 0002–9998')
     return value.isoformat(timespec='microseconds').replace('+00:00', 'Z')
 
 
@@ -110,21 +111,37 @@ def interval(start, end):
     return bounds
 
 
+def change_scope(scope, hosts):
+    shape(scope, 'host user start end')
+    require(scope['host'] in hosts, 'change lookup host outside inventory')
+    text(scope['user'])
+    interval(scope['start'], scope['end'])
+
+
 def deployment(case):
     lookup = case['change_lookup']
     fields = 'id origin complete available_at authority'
-    if case['version'] == 2:
+    if case['version'] >= 2:
         shape(lookup, fields + ' result_ref scope')
         identifier(lookup['result_ref'])
-        lookup_scope = lookup['scope']
-        shape(lookup_scope, 'host user start end')
-        require(lookup_scope['host'] in case['hosts'], 'change lookup host outside inventory')
-        text(lookup_scope['user'])
-        interval(lookup_scope['start'], lookup_scope['end'])
+        change_scope(lookup['scope'], case['hosts'])
     else:
         shape(lookup, fields)
     require(type(lookup['complete']) is bool, 'lookup completeness must be Boolean')
     records = [lookup]
+    receipts = case.get('change_receipts', [])
+    require(isinstance(receipts, list) and len(receipts) <= 100, 'invalid change search receipts')
+    for receipt in receipts:
+        shape(receipt, 'id origin case_id lookup_id source_id authority scope searched_at available_at outcome ticket_ids')
+        for field in ('case_id', 'lookup_id', 'source_id'):
+            identifier(receipt[field])
+        instant(receipt['searched_at'])
+        change_scope(receipt['scope'], case['hosts'])
+        require(receipt['outcome'] in ('complete', 'incomplete'), 'invalid change receipt outcome')
+        ids = receipt['ticket_ids']
+        require(isinstance(ids, list) and len(ids) <= 2000, 'invalid change receipt ticket IDs')
+        require(len(set(map(identifier, ids))) == len(ids), 'duplicate change receipt ticket ID')
+        records.append(receipt)
     for ticket in case['tickets']:
         shape(ticket, 'id origin status host user parent image package_sha256 available_at start end')
         interval(ticket['start'], ticket['end'])
@@ -159,9 +176,10 @@ def deployment(case):
 
 def normalize(case):
     shape(case, 'version case_id export_id origin start end cutoff hosts coverage alert change_lookup '
-                'tickets packages destination_reference events')
-    require(type(case['version']) is int and case['version'] in (1, 2) and case['origin'] == 'synthetic',
+                'tickets packages destination_reference events', 'change_receipts')
+    require(type(case['version']) is int and case['version'] in (1, 2, 3) and case['origin'] == 'synthetic',
             'unsupported version or source origin')
+    require(case['version'] == 3 or 'change_receipts' not in case, 'change receipts require schema version 3')
     identifier(case['case_id'])
     identifier(case['export_id'])
     _, end = interval(case['start'], case['end'])

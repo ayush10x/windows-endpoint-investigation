@@ -4,13 +4,13 @@ The policy and scenario material for this hardening release is versioned separat
 
 ## Record identity and time
 
-JSON v2 carries case/export identifiers, inventory, coverage, selected record identity, process pattern, separate fictional change and destination references, and a list of Sysmon-shaped records. The manifest maps each case to exact bytes, source/export, origin, host inventory and channel state. The replay accepts synthetic v1 and v2 records. Legacy v1 change lookups lack a documented scope and cannot support a contextual closure or escalation. A real export requires reviewed field mapping and acquisition evidence first.
+JSON v3 carries case/export identifiers, inventory, coverage, selected record identity, process pattern, separate fictional change and destination references, and a list of Sysmon-shaped records. The manifest maps each case to exact bytes, source/export, origin, host inventory and channel state. The replay accepts synthetic v1, v2 and v3 records. Legacy lookups lack a verifiable v3 search receipt and remain pending where the contextual route depends on the lookup. A real export requires reviewed field mapping and acquisition evidence first.
 
 | Raw field | Meaning and handling |
 |---|---|
 | `Computer`, `Provider`, `Channel`, `EventRecordID` | Together with export ID, identify a row. Host matching is exact against inventory labels. Provider/channel are fixed to the Sysmon export. |
 | `EventID` | 1 process creation, 3 network connection, 22 DNS query. |
-| `UtcTime`, `available_at` | Preserve original offset-bearing time and normalize to UTC. Availability is separately modeled and inclusive at cutoff. UTC years 0002–9998 are supported. Missing offsets, invalid times, and arrivals before event time fail explicitly. |
+| `UtcTime`, `available_at` | Preserve original offset-bearing time and normalize to UTC. Availability is separately modeled and inclusive at cutoff. UTC years 0002–9998 are supported. Missing offsets, invalid times, arrivals before event time, and cutoffs that would produce an out-of-range contextual deadline fail explicitly. |
 | `ProcessGuid`, `ParentProcessGuid` | Normalize to canonical GUID. Missing GUID explicitly prevents the applicable join. PID is outside the schema. |
 | `Image`, `User`, `Hashes` | Image and account remain original. Image predicate uses ASCII lowercase exact absolute drive path with slash normalization. No basename, path traversal, symlink or environment expansion. A fictional SHA-256 image identifier is compared independently for package provenance. |
 | `DestinationIp`, `DestinationPort`, `QueryName` | Optional evidence only from the relevant connection or DNS record. Addresses and names are inert. DNS does not establish a connection. |
@@ -29,8 +29,10 @@ Each normalized row keeps the original time and event fields, evidence ID, canon
 Baseline observes process only. A verified matching chain triggers review. A resolved nonmatching chain yields no-trigger. An unresolved chain yields unknown. The context model evaluates the same case and cutoff:
 
 1. Approved closure needs a reproduced trigger, one approved deployment reference in scope (host, user, time, parent and image), and one independent package verification matching the approved package digest and observed image digest by cutoff. A conflicting or ambiguously attributed destination observation blocks closure when it creates an unresolved evidence conflict.
-2. Escalate when the trigger is reproduced, a complete simulated authoritative change lookup identifies its result and covers the selected host, account and event time without applicable approval, and the child's observed EID 3 destination exactly matches a separate fictional destination exclusion reference. A ticket disagreement alone is insufficient.
+2. Escalate when the trigger is reproduced, a complete simulated change lookup has a verified search receipt for the selected host, account and event time with no applicable approval, and the child's observed EID 3 destination exactly matches a separate fictional destination exclusion reference. A ticket disagreement alone is insufficient.
 3. Pending covers remaining cases, with explicit reason codes and an evidence owner/deadline. An observed process or connection alone establishes neither compromise nor actual finance impact.
+
+A lookup's result reference must resolve to a separate simulated receipt pinned with the fixture. The replay checks the case and lookup IDs, the exact scope, the approved source and authority, a complete outcome, and the ordering of event, search, receipt availability, lookup availability and decision cutoff. The receipt's returned IDs must match scoped ticket records visible at search time. A relevant ticket that becomes visible by decision time invalidates the search as stale and sends the case to pending. This verifies provenance inside the simulation.
 
 Severity estimates plausible workflow impact, priority/urgency governs check-in, confidence describes the quality of the evidence for the disposition. Lifecycle and response exercise state are independent of the policy. A later cutoff creates a separately saved result. Historical replay retains the original cutoff and files.
 
@@ -39,3 +41,5 @@ Development includes the matched update, wrong-host and missing-context counterp
 ## Simulated response
 
 Verify standby readiness for the named finance workflow after authorization and before the receipt. A missing or failed check holds eligibility. A post-receipt health failure keeps the exercise open and assigns a recovery decision. The incident lead can resolve the outstanding destination question with a structured, dated disposition that links the original EID 3 observation, destination reference, receipt and separate simulated supporting evidence. Explicit residual-risk acceptance uses its own typed record. Free-text notes and path nonmatches cannot establish resolution.
+
+When the gap review passes, the response records whether evidence resolved the destination question or the lead accepted residual risk. It retains the review, support, connection, destination and receipt IDs. Overdue lead-owned checks route to the Duty incident manager. Each other initial path match has a separate deployment check with its own owner and deadline.

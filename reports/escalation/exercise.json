@@ -12,7 +12,9 @@
     "approver_due": "2026-01-14T16:31:00Z",
     "next_check": "2026-01-14T16:32:00Z",
     "standby": "LAB-FIN-STANDBY",
-    "workflow": "Complete and reconcile the end-of-day finance close"
+    "workflow": "Complete and reconcile the end-of-day finance close",
+    "duty_manager": "Duty incident manager",
+    "change_owner": "Change desk"
   },
   "authorization": {
     "origin": "simulated",
@@ -64,7 +66,7 @@
     "id": "SCOPE-C002",
     "receipt_id": "RCPT-C002",
     "verifier": "Verification analyst",
-    "input_sha256": "a865061c28a31dca67db8774a7529536a694a97c7a2f4395bc608abd07b037df",
+    "input_sha256": "aa048601e45cbe46b343ca9d18e784164f43ebb20b63c18c980a9e6c56c1b2e3",
     "start": "2026-01-14T16:24:00Z",
     "end": "2026-01-14T16:30:00Z",
     "cutoff": "2026-01-14T16:31:00Z",

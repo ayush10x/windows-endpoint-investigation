@@ -173,9 +173,67 @@ class ReplayTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'missing or unsupported'):
             normalize(case)
         case['version'] = 1
+        case.pop('change_receipts')
         case['change_lookup'].pop('result_ref')
         _, legacy, _ = replay_case((case, normalize(case), manifest), ('context',))
         self.assertEqual(legacy['context']['reason_codes'], ['CHANGE_LOOKUP_SCOPE_UNVERIFIED'])
+
+        case, _, manifest = self.use()
+        case['version'] = 2
+        case.pop('change_receipts')
+        _, legacy, _ = replay_case((case, normalize(case), manifest), ('context',))
+        self.assertEqual(legacy['context']['reason_codes'], ['CHANGE_RECEIPT_UNAVAILABLE'])
+
+    def test_change_receipt_provenance_and_time_fail_closed(self):
+        decision = self.run_case()[1]['context']
+        receipt = decision['change_search_receipt']
+        self.assertEqual(decision['route'], 'escalate')
+        self.assertEqual(receipt['id'], 'CHANGE-SEARCH-C002')
+        self.assertEqual(receipt['ticket_ids'], [])
+        self.assertIn(receipt['id'], decision['evidence_ids'])
+        mutations = [
+            ('lookup', 'result_ref', 'UNRESOLVED-SEARCH-REF', 'CHANGE_RECEIPT_UNAVAILABLE'),
+            ('lookup', 'authority', 'Unverified queue', 'CHANGE_RECEIPT_UNVERIFIED'),
+            ('lookup', 'available_at', '2026-01-14T15:45:00Z', 'CHANGE_RECEIPT_TIME_UNVERIFIED'),
+            ('receipt', 'source_id', 'other-register', 'CHANGE_RECEIPT_UNVERIFIED'),
+            ('receipt', 'lookup_id', 'OTHER-LOOKUP', 'CHANGE_RECEIPT_UNVERIFIED'),
+            ('receipt', 'case_id', 'C003', 'CHANGE_RECEIPT_UNVERIFIED'),
+            ('receipt', 'outcome', 'incomplete', 'CHANGE_RECEIPT_UNVERIFIED'),
+            ('receipt', 'searched_at', '2026-01-14T16:04:59Z', 'CHANGE_RECEIPT_TIME_UNVERIFIED'),
+            ('receipt', 'searched_at', '2026-01-14T16:18:01Z', 'CHANGE_RECEIPT_TIME_UNVERIFIED'),
+            ('receipt', 'available_at', '2026-01-14T16:18:01Z', 'CHANGE_RECEIPT_TIME_UNVERIFIED'),
+            ('receipt', 'ticket_ids', ['CHG-002'], 'CHANGE_RECEIPT_RESULTS_MISMATCH'),
+        ]
+        for record, key, value, expected in mutations:
+            with self.subTest(record=record, key=key, value=value):
+                case, _, meta = self.use()
+                target = case['change_lookup'] if record == 'lookup' else case['change_receipts'][0]
+                target[key] = value
+                _, results, _ = replay_case((case, normalize(case), meta), ('context',))
+                self.assertEqual(results['context']['route'], 'pending-evidence')
+                self.assertEqual(results['context']['reason_codes'], [expected])
+                self.assertIsNone(results['context']['change_search_receipt'])
+
+        case, _, meta = self.use()
+        case['change_receipts'][0]['scope']['host'] = 'LAB-FIN-02'
+        _, results, _ = replay_case((case, normalize(case), meta), ('context',))
+        self.assertEqual(results['context']['reason_codes'], ['CHANGE_RECEIPT_UNVERIFIED'])
+
+    def test_change_receipt_reconciles_returned_tickets_and_detects_staleness(self):
+        case, _, meta = self.use('C001')
+        initial = self.run_case('C001')[1]['context']
+        self.assertEqual(initial['route'], 'closed-approved')
+        self.assertEqual(initial['change_search_receipt']['ticket_ids'], ['CHG-001'])
+        case['change_receipts'][0]['ticket_ids'] = []
+        _, results, _ = replay_case((case, normalize(case), meta), ('context',))
+        self.assertEqual(results['context']['reason_codes'], ['CHANGE_RECEIPT_RESULTS_MISMATCH'])
+
+        case, _, meta = self.use()
+        late = dict(case['tickets'][0], host='LAB-FIN-01', id='CHG-LATE', available_at='2026-01-14T16:19:00Z')
+        case['tickets'].append(late)
+        _, results, _ = replay_case((case, normalize(case), meta), ('context',))
+        self.assertEqual(results['context']['route'], 'pending-evidence')
+        self.assertEqual(results['context']['reason_codes'], ['CHANGE_RECEIPT_STALE'])
 
     def test_scope_uses_observed_child_and_preserves_missing_as_unknown(self):
         files, result, _ = self.run_case('C006')
@@ -189,7 +247,7 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(files['scope.json']['counts'], dict(match=0, nonmatch=0, unknown=2))
 
     def test_extreme_as_of_fails_without_traceback(self):
-        for value in ('0001-01-01T00:00:00+01:00', '9999-12-31T23:59:59Z'):
+        for value in ('0001-01-01T00:00:00+01:00', '9999-12-31T23:59:59Z', '9998-12-31T23:59:59Z'):
             with self.subTest(value=value), tempfile.TemporaryDirectory() as tmp:
                 out = Path(tmp) / 'output'
                 result = subprocess.run([sys.executable, '-m', 'src', 'replay', '--case', 'C002',
@@ -199,6 +257,12 @@ class ReplayTests(unittest.TestCase):
                 self.assertIn('timestamp outside supported UTC year range', result.stderr)
                 self.assertNotIn('Traceback', result.stderr)
                 self.assertFalse(out.exists())
+
+    def test_last_supported_check_in_round_trips(self):
+        _, result, _ = self.run_case('C002', '9998-12-31T23:49:59.999999Z')
+        check_in = result['context']['check_in_utc']
+        self.assertEqual(check_in, '9998-12-31T23:59:59.999999Z')
+        self.assertEqual(instant(check_in).year, 9998)
 
     def test_search_window_excludes_its_end(self):
         case, _, meta = self.use()
@@ -317,6 +381,23 @@ class ReplayTests(unittest.TestCase):
         altered['rescope'] = None
         self.assertFalse(check(altered)['checks']['observed_rescope'])
 
+    def test_overdue_lead_has_a_separate_owner_and_other_match_is_assigned(self):
+        _, drill, check = self.exercise()
+        result = check(drill)
+        outstanding = {task['check']: task for task in result['outstanding']}
+        self.assertEqual(outstanding['gap_review']['overdue_to'], 'Duty incident manager')
+        self.assertEqual(outstanding['observed_rescope']['overdue_to'], 'Incident lead')
+        followup, = result['scope_followups']
+        self.assertEqual((followup['host'], followup['owner'], followup['due'], followup['overdue_to']),
+                         ('LAB-FIN-02', 'Change desk', '2026-01-14T16:32:00.000000Z', 'Incident lead'))
+        unapproved = copy.deepcopy(drill)
+        unapproved['authorization'] = None
+        authorization, = [task for task in check(unapproved)['outstanding'] if task['check'] == 'authorization']
+        self.assertEqual(authorization['overdue_to'], 'Duty incident manager')
+        drill['recommendation']['duty_manager'] = drill['recommendation']['lead']
+        with self.assertRaisesRegex(ValueError, 'separate duty manager'):
+            check(drill)
+
     def test_missing_failed_or_late_finance_preflight_holds_execution(self):
         _, drill, check = self.exercise()
         for field, value in [('result', 'fail'), ('standby', 'LAB-OTHER'), ('utc', '2026-01-14T16:24:00Z'),
@@ -340,6 +421,7 @@ class ReplayTests(unittest.TestCase):
         drill['gap_review']['assessment'] = 'Generic close note.'
         self.assertTrue(check(drill)['checks']['observed_rescope'])
         self.assertFalse(check(drill)['checks']['gap_review'])
+        self.assertIsNone(check(drill)['gap_disposition'])
 
         source = 'LAB-X002:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:'
         drill['gap_review'].update(support_id='DEST-CHECK-C002', reference_id='NET-002',
@@ -360,14 +442,28 @@ class ReplayTests(unittest.TestCase):
             with self.subTest(section=section, field=field):
                 altered = copy.deepcopy(drill)
                 altered[section][field] = value
-                self.assertEqual(check(altered)['lifecycle'], 'open')
-        self.assertTrue(all(check(drill)['checks'].values()))
-        self.assertEqual(check(drill)['status'], 'verified-simulated')
+                result = check(altered)
+                self.assertEqual(result['lifecycle'], 'open')
+                self.assertIsNone(result['gap_disposition'])
+        resolved = check(drill)
+        self.assertTrue(all(resolved['checks'].values()))
+        self.assertEqual(resolved['status'], 'verified-simulated')
+        self.assertEqual(resolved['gap_disposition'], dict(
+            status='resolved', review_id='GAP-C002', reviewed_by='Incident lead',
+            reviewed_at_utc='2026-01-14T16:31:00.000000Z', support_id='DEST-CHECK-C002',
+            support_type='destination-verification', support_source='Network service owner',
+            support_conclusion='destination-explained', connection_evidence_id=source + '105',
+            destination_reference_id='NET-002', receipt_id='RCPT-C002',
+        ))
 
         drill['gap_review']['status'] = 'risk-accepted'
         self.assertFalse(check(drill)['checks']['gap_review'])
         drill['gap_evidence'].update(kind='risk-acceptance', source='Incident lead', conclusion='residual-risk-accepted')
-        self.assertTrue(check(drill)['checks']['gap_review'])
+        accepted = check(drill)
+        self.assertTrue(accepted['checks']['gap_review'])
+        self.assertEqual(accepted['gap_disposition']['status'], 'risk-accepted')
+        self.assertEqual(accepted['gap_disposition']['support_conclusion'], 'residual-risk-accepted')
+        self.assertEqual(accepted['gap_disposition']['support_id'], 'DEST-CHECK-C002')
 
     def test_cli_refuses_overwrite_and_replays_without_labels(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,6 +1,6 @@
 {
   "fixture": "C001.json",
-  "fixture_sha256": "f694182e79f083076a969083a13dbea7e6002a4272f4c69d4f533fc399a474c9",
+  "fixture_sha256": "0accd16b7b6e9b1d81771ae0e8d65878ae3535ed863524fb918cc03a7daca97e",
   "rows": [
     {
       "Channel": "Microsoft-Windows-Sysmon/Operational",

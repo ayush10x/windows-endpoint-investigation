@@ -11,7 +11,7 @@
 | D · local evaluation | PASS locally. 6 development and 3 separately reserved non-blind cases. [Frozen outcomes](../evaluation/ledger.csv). | Scoring retest · complete |
 | D · independent evaluation | BLOCKED. No independently held input or label seal. [Holder packet](../evaluation/holder.md). | Independent holder · on availability |
 | E · simulated response | PASS for the verification logic. The [main fictional case stays open](../evidence/C002/response.json) on re-scope and evidence review. | Fictional verification analyst and incident lead · 16:32 UTC scenario clock |
-| Technical reproducibility | PASS. Fresh isolated replay, exact prediction and ledger comparison, [28 regression tests and Git screening](technical-verification.md). | Release validation · complete |
+| Technical reproducibility | PASS. Fresh isolated replay, exact prediction and ledger comparison, [32 regression tests and Git screening](technical-verification.md). | Release validation · complete |
 | Human peer | PENDING. [Unbriefed packet](peer-handoff.md) prepared. | Independent peer · on availability |
 | Hiring | Walkthrough script complete. Human cold read and recording PENDING. [Demo](../demo/walkthrough.md) · [cold read](cold-reader.md). | Unbriefed reader · on availability |
 | Reviewer | PASS for the synthetic sample after artifact review and targeted fixes. [Findings and retests](reviewer-findings.md). | Release validation · complete |

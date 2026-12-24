@@ -29,6 +29,6 @@ Change desk retains the approval and package verification with the case. The sce
 
 ## Audit trail
 
-- Fixture SHA-256 `f694182e79f083076a969083a13dbea7e6002a4272f4c69d4f533fc399a474c9` is pinned in the [manifest](../../../fixtures/manifest.csv). Fictional originals need no redaction. No real Windows credentials, command lines or IOC lookups were used.
+- Fixture SHA-256 `0accd16b7b6e9b1d81771ae0e8d65878ae3535ed863524fb918cc03a7daca97e` is pinned in the [manifest](../../../fixtures/manifest.csv). Fictional originals need no redaction. No real Windows credentials, command lines or IOC lookups were used.
 - [Exact parent predicate](../../../queries/process_link.py), [baseline](../../../evidence/baseline.json), [context decision](../../../evidence/context.json), [per-case score](../../../evaluation/ledger.csv) and [command log](../../../evidence/README.md).
 - Revision 1 at the scenario cutoff. [Review findings](../../../review/reviewer-findings.md).

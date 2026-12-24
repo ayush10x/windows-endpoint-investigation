@@ -29,6 +29,6 @@ Endpoint evidence owner requests read-only sensor coverage and same-process netw
 
 ## Audit trail
 
-- Fixture SHA-256 `fc896d258e7e876ef6c26eb74eba4907fc182ca0f64217e7086e4a525909307a` is pinned in the [manifest](../../../fixtures/manifest.csv). Fictional originals need no redaction. No real Windows credentials, command lines or IOC lookups were used.
+- Fixture SHA-256 `f8b8693cafb6e780673ee353a95a1da24d3e1c5cf3e3c2c5d8291cabd81c0248` is pinned in the [manifest](../../../fixtures/manifest.csv). Fictional originals need no redaction. No real Windows credentials, command lines or IOC lookups were used.
 - [Exact parent predicate](../../../queries/process_link.py), [baseline](../../../evidence/baseline.json), [context decision](../../../evidence/context.json), [per-case score](../../../evaluation/ledger.csv) and [command log](../../../evidence/README.md).
 - Revision 1 at the scenario cutoff. [Original and amended decision record](amendment.md). [Review findings](../../../review/reviewer-findings.md).

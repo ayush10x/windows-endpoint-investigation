@@ -19,7 +19,7 @@ All rows shown here are synthetic. Provider `Microsoft-Windows-Sysmon`; channel 
 
 ## Competing explanations and corroboration
 
-CHG-002 covers LAB-FIN-02 and LAB\deploy-svc from 15:50 through immediately before 16:15 UTC. The target’s child ran at 16:05 UTC on LAB-FIN-01. LOOKUP-002 is the fictional change-desk result CHANGE-SEARCH-C002, available at 16:18 UTC. It covers LAB-FIN-01, LAB\deploy-svc, and [16:00, 16:20) UTC. The separately modeled NET-002 reference lists 192.0.2.44:443; EID 3 links that observed destination to the child. A matching scope path on another endpoint does not extend change or response approval. EID 22 records a query for `package-check.invalid` at 16:06. EID 3 records a connection to `192.0.2.44:443` at 16:07. Both join on the child GUID. These records establish two distinct observed actions in the fixture, with exposure and compromise unknown. [Network result](../../../evidence/C002/network.json).
+CHG-002 covers LAB-FIN-02 and LAB\deploy-svc from 15:50 through immediately before 16:15 UTC. The target’s child ran at 16:05 UTC on LAB-FIN-01. LOOKUP-002 links to the fictional change register receipt CHANGE-SEARCH-C002. The authorized Change desk search ran at 16:17 UTC and became available at 16:18 UTC. It covers LAB-FIN-01, LAB\deploy-svc, and [16:00, 16:20) UTC. The pinned receipt returned zero tickets for that scope. CHG-002 remains visible as separate evidence for LAB-FIN-02. The separately modeled NET-002 reference lists 192.0.2.44:443; EID 3 links that observed destination to the child. A matching scope path on another endpoint does not extend change or response approval. EID 22 records a query for `package-check.invalid` at 16:06. EID 3 records a connection to `192.0.2.44:443` at 16:07. Both join on the child GUID. These records establish two distinct observed actions in the fixture, with exposure and compromise unknown. [Network result](../../../evidence/C002/network.json).
 
 ## Scope and handoff
 
@@ -31,6 +31,6 @@ Incident lead decides by 16:31 UTC on the one-host fictional containment recomme
 
 ## Audit trail
 
-- Fixture SHA-256 `a865061c28a31dca67db8774a7529536a694a97c7a2f4395bc608abd07b037df` is pinned in the [manifest](../../../fixtures/manifest.csv). Fictional originals need no redaction. No real Windows credentials, command lines or IOC lookups were used.
+- Fixture SHA-256 `aa048601e45cbe46b343ca9d18e784164f43ebb20b63c18c980a9e6c56c1b2e3` is pinned in the [manifest](../../../fixtures/manifest.csv). Fictional originals need no redaction. No real Windows credentials, command lines or IOC lookups were used.
 - [Exact parent predicate](../../../queries/process_link.py), [baseline](../../../evidence/baseline.json), [context decision](../../../evidence/context.json), [per-case score](../../../evaluation/ledger.csv) and [command log](../../../evidence/README.md).
 - Revision 1 at the scenario cutoff. [Review findings](../../../review/reviewer-findings.md).

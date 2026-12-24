@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "case_id": "C002",
   "export_id": "LAB-X002",
   "origin": "synthetic",
@@ -203,6 +203,26 @@
       "ProcessGuid": "00000000-0000-0000-0000-0000000000c9",
       "Image": "C:\\Program Files\\ExampleFinance\\Updater.exe",
       "User": "LAB\\deploy-svc"
+    }
+  ],
+  "change_receipts": [
+    {
+      "id": "CHANGE-SEARCH-C002",
+      "origin": "simulated",
+      "case_id": "C002",
+      "lookup_id": "LOOKUP-002",
+      "source_id": "simulated-change-register",
+      "authority": "Change desk",
+      "scope": {
+        "host": "LAB-FIN-01",
+        "user": "LAB\\deploy-svc",
+        "start": "2026-01-14T16:00:00Z",
+        "end": "2026-01-14T16:20:00Z"
+      },
+      "searched_at": "2026-01-14T16:17:00Z",
+      "available_at": "2026-01-14T16:18:00Z",
+      "outcome": "complete",
+      "ticket_ids": []
     }
   ]
 }

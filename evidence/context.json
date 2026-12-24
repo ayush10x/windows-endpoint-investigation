@@ -16,6 +16,26 @@
           "user": "LAB\\deploy-svc"
         }
       },
+      "change_search_receipt": {
+        "authority": "Change desk",
+        "available_at": "2026-01-14T16:18:00Z",
+        "case_id": "C001",
+        "id": "CHANGE-SEARCH-C001",
+        "lookup_id": "LOOKUP-001",
+        "origin": "simulated",
+        "outcome": "complete",
+        "scope": {
+          "end": "2026-01-14T16:20:00Z",
+          "host": "LAB-FIN-02",
+          "start": "2026-01-14T16:00:00Z",
+          "user": "LAB\\deploy-svc"
+        },
+        "searched_at": "2026-01-14T16:17:00Z",
+        "source_id": "simulated-change-register",
+        "ticket_ids": [
+          "CHG-001"
+        ]
+      },
       "check_in_utc": "2026-01-14T16:31:00.000000Z",
       "confidence": "high",
       "coverage": {
@@ -30,6 +50,7 @@
       },
       "decision_cutoff_utc": "2026-01-14T16:21:00.000000Z",
       "evidence_ids": [
+        "CHANGE-SEARCH-C001",
         "CHG-001",
         "LAB-X001:LAB-FIN-02:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101",
         "LAB-X001:LAB-FIN-02:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102",
@@ -41,12 +62,12 @@
         "LAB-FIN-02": "match",
         "LAB-FIN-03": "unknown"
       },
-      "input_sha256": "f694182e79f083076a969083a13dbea7e6002a4272f4c69d4f533fc399a474c9",
+      "input_sha256": "0accd16b7b6e9b1d81771ae0e8d65878ae3535ed863524fb918cc03a7daca97e",
       "lifecycle": "closed",
       "next_action": "Keep approval evidence",
       "owner": "Change desk",
       "policy": "context",
-      "policy_version": "1.1",
+      "policy_version": "1.2",
       "priority": "routine",
       "query_output": "C001/process-link.json",
       "reason_codes": [
@@ -78,6 +99,24 @@
           "user": "LAB\\deploy-svc"
         }
       },
+      "change_search_receipt": {
+        "authority": "Change desk",
+        "available_at": "2026-01-14T16:18:00Z",
+        "case_id": "C002",
+        "id": "CHANGE-SEARCH-C002",
+        "lookup_id": "LOOKUP-002",
+        "origin": "simulated",
+        "outcome": "complete",
+        "scope": {
+          "end": "2026-01-14T16:20:00Z",
+          "host": "LAB-FIN-01",
+          "start": "2026-01-14T16:00:00Z",
+          "user": "LAB\\deploy-svc"
+        },
+        "searched_at": "2026-01-14T16:17:00Z",
+        "source_id": "simulated-change-register",
+        "ticket_ids": []
+      },
       "check_in_utc": "2026-01-14T16:31:00.000000Z",
       "confidence": "moderate",
       "coverage": {
@@ -96,6 +135,7 @@
       },
       "decision_cutoff_utc": "2026-01-14T16:21:00.000000Z",
       "evidence_ids": [
+        "CHANGE-SEARCH-C002",
         "CHG-002",
         "LAB-X002:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101",
         "LAB-X002:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102",
@@ -108,12 +148,12 @@
         "LAB-FIN-02": "match",
         "LAB-FIN-03": "unknown"
       },
-      "input_sha256": "a865061c28a31dca67db8774a7529536a694a97c7a2f4395bc608abd07b037df",
+      "input_sha256": "aa048601e45cbe46b343ca9d18e784164f43ebb20b63c18c980a9e6c56c1b2e3",
       "lifecycle": "open",
       "next_action": "Decide whether to authorize the fictional one-host recommendation",
       "owner": "Incident lead",
       "policy": "context",
-      "policy_version": "1.1",
+      "policy_version": "1.2",
       "priority": "urgent",
       "query_output": "C002/process-link.json",
       "reason_codes": [
@@ -146,6 +186,24 @@
           "user": "LAB\\deploy-svc"
         }
       },
+      "change_search_receipt": {
+        "authority": "Change desk",
+        "available_at": "2026-01-14T16:18:00Z",
+        "case_id": "C003",
+        "id": "CHANGE-SEARCH-C003",
+        "lookup_id": "LOOKUP-003",
+        "origin": "simulated",
+        "outcome": "complete",
+        "scope": {
+          "end": "2026-01-14T16:20:00Z",
+          "host": "LAB-FIN-01",
+          "start": "2026-01-14T16:00:00Z",
+          "user": "LAB\\deploy-svc"
+        },
+        "searched_at": "2026-01-14T16:17:00Z",
+        "source_id": "simulated-change-register",
+        "ticket_ids": []
+      },
       "check_in_utc": "2026-01-14T16:31:00.000000Z",
       "confidence": "limited",
       "coverage": {
@@ -160,6 +218,7 @@
       },
       "decision_cutoff_utc": "2026-01-14T16:21:00.000000Z",
       "evidence_ids": [
+        "CHANGE-SEARCH-C003",
         "CHG-003",
         "LAB-X003:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101",
         "LAB-X003:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102",
@@ -170,12 +229,12 @@
         "LAB-FIN-02": "match",
         "LAB-FIN-03": "unknown"
       },
-      "input_sha256": "fc896d258e7e876ef6c26eb74eba4907fc182ca0f64217e7086e4a525909307a",
+      "input_sha256": "f8b8693cafb6e780673ee353a95a1da24d3e1c5cf3e3c2c5d8291cabd81c0248",
       "lifecycle": "open",
       "next_action": "Obtain missing process, deployment or network evidence read-only",
       "owner": "Endpoint evidence owner",
       "policy": "context",
-      "policy_version": "1.1",
+      "policy_version": "1.2",
       "priority": "time-boxed",
       "query_output": "C003/process-link.json",
       "reason_codes": [
@@ -210,6 +269,7 @@
           "user": "LAB\\deploy-svc"
         }
       },
+      "change_search_receipt": null,
       "check_in_utc": "2026-01-14T16:31:00.000000Z",
       "confidence": "limited",
       "coverage": {
@@ -232,12 +292,12 @@
         "LAB-KIOSK-04": "nonmatch",
         "LAB-WS-04": "match"
       },
-      "input_sha256": "56c7d3c0e036e0874b00a78f0b9d373f370ddc8bf72271a235caa24c7c08a809",
+      "input_sha256": "7d7cc02f65d38b64a1e787c71d7dfccbf75175f41ea052c176a92ebe1cbe85a1",
       "lifecycle": "open",
       "next_action": "Obtain missing process, deployment or network evidence read-only",
       "owner": "Endpoint evidence owner",
       "policy": "context",
-      "policy_version": "1.1",
+      "policy_version": "1.2",
       "priority": "time-boxed",
       "query_output": "C004/process-link.json",
       "reason_codes": [
@@ -269,6 +329,24 @@
           "user": "LAB\\deploy-svc"
         }
       },
+      "change_search_receipt": {
+        "authority": "Change desk",
+        "available_at": "2026-01-14T16:18:00Z",
+        "case_id": "C005",
+        "id": "CHANGE-SEARCH-C005",
+        "lookup_id": "LOOKUP-005",
+        "origin": "simulated",
+        "outcome": "complete",
+        "scope": {
+          "end": "2026-01-14T16:20:00Z",
+          "host": "LAB-WS-05",
+          "start": "2026-01-14T16:00:00Z",
+          "user": "LAB\\deploy-svc"
+        },
+        "searched_at": "2026-01-14T16:17:00Z",
+        "source_id": "simulated-change-register",
+        "ticket_ids": []
+      },
       "check_in_utc": "2026-01-14T16:31:00.000000Z",
       "confidence": "limited",
       "coverage": {
@@ -283,6 +361,7 @@
       },
       "decision_cutoff_utc": "2026-01-14T16:21:00.000000Z",
       "evidence_ids": [
+        "CHANGE-SEARCH-C005",
         "CHG-005",
         "LAB-X005:LAB-WS-05:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101",
         "LAB-X005:LAB-WS-05:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102",
@@ -292,12 +371,12 @@
         "LAB-KIOSK-05": "nonmatch",
         "LAB-WS-05": "match"
       },
-      "input_sha256": "6263a8b2c505ea4c2c0dfdb02bbce92556826f2d0823caa40ba108404daab984",
+      "input_sha256": "06134a345bc205a05559b14c4f72b237b4f372785ace2a82e10264522092a00d",
       "lifecycle": "open",
       "next_action": "Obtain missing process, deployment or network evidence read-only",
       "owner": "Endpoint evidence owner",
       "policy": "context",
-      "policy_version": "1.1",
+      "policy_version": "1.2",
       "priority": "time-boxed",
       "query_output": "C005/process-link.json",
       "reason_codes": [
@@ -328,6 +407,7 @@
           "user": "LAB\\deploy-svc"
         }
       },
+      "change_search_receipt": null,
       "check_in_utc": "2026-01-14T16:31:00.000000Z",
       "confidence": "limited",
       "coverage": {
@@ -349,12 +429,12 @@
         "LAB-KIOSK-06": "nonmatch",
         "LAB-WS-06": "match"
       },
-      "input_sha256": "442824280b604a59f4c6225be4e6b51543801d61edb3b1ad02247ebfca85b0d8",
+      "input_sha256": "3b71d71a034bade5f8b2f3cac2e72d10a32450b99747e630cb51f34270d85b56",
       "lifecycle": "open",
       "next_action": "Obtain missing process, deployment or network evidence read-only",
       "owner": "Endpoint evidence owner",
       "policy": "context",
-      "policy_version": "1.1",
+      "policy_version": "1.2",
       "priority": "time-boxed",
       "query_output": "C006/process-link.json",
       "reason_codes": [
@@ -384,6 +464,24 @@
           "user": "LAB\\deploy-svc"
         }
       },
+      "change_search_receipt": {
+        "authority": "Change desk",
+        "available_at": "2026-01-14T16:18:00Z",
+        "case_id": "C007",
+        "id": "CHANGE-SEARCH-C007",
+        "lookup_id": "LOOKUP-007",
+        "origin": "simulated",
+        "outcome": "complete",
+        "scope": {
+          "end": "2026-01-14T16:20:00Z",
+          "host": "LAB-WS-07",
+          "start": "2026-01-14T16:00:00Z",
+          "user": "LAB\\deploy-svc"
+        },
+        "searched_at": "2026-01-14T16:17:00Z",
+        "source_id": "simulated-change-register",
+        "ticket_ids": []
+      },
       "check_in_utc": "2026-01-14T16:31:00.000000Z",
       "confidence": "moderate",
       "coverage": {
@@ -402,6 +500,7 @@
       },
       "decision_cutoff_utc": "2026-01-14T16:21:00.000000Z",
       "evidence_ids": [
+        "CHANGE-SEARCH-C007",
         "CHG-007",
         "LAB-X007:LAB-WS-07:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101",
         "LAB-X007:LAB-WS-07:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102",
@@ -413,12 +512,12 @@
         "LAB-KIOSK-07": "nonmatch",
         "LAB-WS-07": "match"
       },
-      "input_sha256": "9a18b7950f927c30d51508337a72b1f0e2857db72e732884c9826335b20e8b4d",
+      "input_sha256": "92338d1768e9948551cf0b48a9ec3ea175c6c415a8ac6abb51cf6754f31a962e",
       "lifecycle": "open",
       "next_action": "Decide whether to authorize the fictional one-host recommendation",
       "owner": "Incident lead",
       "policy": "context",
-      "policy_version": "1.1",
+      "policy_version": "1.2",
       "priority": "urgent",
       "query_output": "C007/process-link.json",
       "reason_codes": [
@@ -449,6 +548,26 @@
           "user": "LAB\\deploy-svc"
         }
       },
+      "change_search_receipt": {
+        "authority": "Change desk",
+        "available_at": "2026-01-14T16:18:00Z",
+        "case_id": "C008",
+        "id": "CHANGE-SEARCH-C008",
+        "lookup_id": "LOOKUP-008",
+        "origin": "simulated",
+        "outcome": "complete",
+        "scope": {
+          "end": "2026-01-14T16:20:00Z",
+          "host": "LAB-WS-08",
+          "start": "2026-01-14T16:00:00Z",
+          "user": "LAB\\deploy-svc"
+        },
+        "searched_at": "2026-01-14T16:17:00Z",
+        "source_id": "simulated-change-register",
+        "ticket_ids": [
+          "CHG-008"
+        ]
+      },
       "check_in_utc": "2026-01-14T16:31:00.000000Z",
       "confidence": "high",
       "coverage": {
@@ -463,6 +582,7 @@
       },
       "decision_cutoff_utc": "2026-01-14T16:21:00.000000Z",
       "evidence_ids": [
+        "CHANGE-SEARCH-C008",
         "CHG-008",
         "LAB-X008:LAB-WS-08:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101",
         "LAB-X008:LAB-WS-08:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102",
@@ -473,12 +593,12 @@
         "LAB-KIOSK-08": "nonmatch",
         "LAB-WS-08": "match"
       },
-      "input_sha256": "bbab48fed910d056340337e3725aaae691c6602cd333e099e7fafddc2b0ac2ca",
+      "input_sha256": "a2dfcbce0d4f438ff3adf439959238643cf3170438f66f05f47b27c24a9e50ad",
       "lifecycle": "closed",
       "next_action": "Keep approval evidence",
       "owner": "Change desk",
       "policy": "context",
-      "policy_version": "1.1",
+      "policy_version": "1.2",
       "priority": "routine",
       "query_output": "C008/process-link.json",
       "reason_codes": [
@@ -508,6 +628,7 @@
           "user": "LAB\\deploy-svc"
         }
       },
+      "change_search_receipt": null,
       "check_in_utc": "2026-01-14T16:31:00.000000Z",
       "confidence": "limited",
       "coverage": {
@@ -530,12 +651,12 @@
         "LAB-KIOSK-09": "nonmatch",
         "LAB-WS-09": "match"
       },
-      "input_sha256": "a41f15d249d6c7c924db5090057470d1e245f168d294ac8feb19cdca07a71877",
+      "input_sha256": "a0b56a1a6c836834f60deb8c1e4e7ba795d0556d9873a884d408bc4c486f0872",
       "lifecycle": "open",
       "next_action": "Obtain missing process, deployment or network evidence read-only",
       "owner": "Endpoint evidence owner",
       "policy": "context",
-      "policy_version": "1.1",
+      "policy_version": "1.2",
       "priority": "time-boxed",
       "query_output": "C009/process-link.json",
       "reason_codes": [
@@ -552,6 +673,6 @@
       "urgency": "time-boxed"
     }
   ],
-  "manifest_sha256": "e147b133f2c6c97e5730c6fbe455b4cd07e16c7de9ffc78acffa3d69de2f0b40",
+  "manifest_sha256": "7cf5726a500ce00367f86584e21b7cce1d69452a30be889fde0d11fd9fa5cc53",
   "policy": "context"
 }

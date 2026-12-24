@@ -87,6 +87,10 @@ def validate_handoff(source, response):
                 for task in response['outstanding']]
     require(table_cells(source, '## Outstanding verification') == expected,
             'stale response follow-up owner, action, deadline or escalation')
+    separate = [[task[key] for key in ('host', 'owner', 'due', 'action', 'overdue_to')]
+                for task in response['scope_followups']]
+    require(table_cells(source, '## Other matched endpoints') == separate,
+            'stale separate endpoint follow-up')
 
 
 def trace(bundles, files):
@@ -95,7 +99,7 @@ def trace(bundles, files):
     for case_id, (case, rows, manifest) in bundles.items():
         evidence = {row['evidence_id']: row for row in rows}
         contexts = {record['id'] for record in [case['change_lookup'], case['destination_reference'],
-                                                *case['tickets'], *case['packages']]}
+                                                *case['tickets'], *case['packages'], *case.get('change_receipts', [])]}
         for row in rows:
             for locator in row['raw_locators']:
                 raw = case['events'][int(locator.rsplit('/', 1)[-1])]

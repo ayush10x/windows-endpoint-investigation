@@ -38,7 +38,7 @@
   ],
   "indicator": "c:\\programdata\\examplefinance\\checkworker.exe",
   "indicator_type": "normalized-image-path",
-  "input_sha256": "a865061c28a31dca67db8774a7529536a694a97c7a2f4395bc608abd07b037df",
+  "input_sha256": "aa048601e45cbe46b343ca9d18e784164f43ebb20b63c18c980a9e6c56c1b2e3",
   "observed": 2,
   "original_image": "C:\\ProgramData\\ExampleFinance\\CheckWorker.exe",
   "query": "scope/v1",

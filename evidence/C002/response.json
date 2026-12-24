@@ -10,9 +10,11 @@
   },
   "execution_eligible": true,
   "finance_recovery": null,
+  "gap_disposition": null,
   "handoff": {
     "approval_due_utc": "2026-01-14T16:31:00.000000Z",
     "escalation_owner": "Incident lead",
+    "lead_overdue_owner": "Duty incident manager",
     "verification_due_utc": "2026-01-14T16:32:00.000000Z"
   },
   "lifecycle": "open",
@@ -28,7 +30,7 @@
       "action": "Record an evidence-linked destination disposition",
       "check": "gap_review",
       "due": "2026-01-14T16:32:00.000000Z",
-      "overdue_to": "Incident lead",
+      "overdue_to": "Duty incident manager",
       "owner": "Incident lead"
     }
   ],
@@ -76,6 +78,15 @@
     "window_start_utc": "2026-01-14T16:24:00.000000Z"
   },
   "residual_risk_owner": "Incident lead",
+  "scope_followups": [
+    {
+      "action": "Validate deployment approval and evidence for this separate path match",
+      "due": "2026-01-14T16:32:00.000000Z",
+      "host": "LAB-FIN-02",
+      "overdue_to": "Incident lead",
+      "owner": "Change desk"
+    }
+  ],
   "status": "verification-pending",
   "verification_origin": "simulated"
 }

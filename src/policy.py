@@ -4,8 +4,10 @@ from datetime import timedelta
 from queries.process_link import identifiers
 from src.input import image, instant, interval, utc
 
-VERSION = '1.1'
+VERSION = '1.2'
 POLICIES = ('baseline', 'context')
+CHANGE_SOURCE = 'simulated-change-register'
+CHANGE_AUTHORITY = 'Change desk'
 UNCERTAINTY = {'unknown': 'coverage unknown', 'ambiguous': 'process attribution ambiguous'}
 
 
@@ -16,6 +18,40 @@ def baseline(case, link, child, parent):
     if (child['image_normalized'], parent['image_normalized']) == (image(pattern['image']), image(pattern['parent'])):
         return 'review', ['UPDATER_CHILD_PATTERN']
     return 'no-trigger', ['PROCESS_PATTERN_NOT_REPRODUCED']
+
+
+def scoped_tickets(tickets, lookup_scope, as_of):
+    window_start, window_end = interval(lookup_scope['start'], lookup_scope['end'])
+    returned = []
+    for ticket in tickets:
+        start, end = interval(ticket['start'], ticket['end'])
+        if (instant(ticket['available_at']) <= as_of
+                and (ticket['host'], ticket['user']) == (lookup_scope['host'], lookup_scope['user'])
+                and start < window_end and window_start < end):
+            returned.append(ticket)
+    return returned
+
+
+def verify_lookup_receipt(case, lookup, event_time, cutoff):
+    receipt = next((item for item in case.get('change_receipts', []) if item['id'] == lookup['result_ref']), None)
+    if receipt is None:
+        return 'CHANGE_RECEIPT_UNAVAILABLE', []
+    if (receipt['case_id'], receipt['lookup_id'], receipt['source_id'], receipt['authority'],
+            lookup['authority'], receipt['scope'], receipt['outcome']) != (
+            case['case_id'], lookup['id'], CHANGE_SOURCE, CHANGE_AUTHORITY,
+            CHANGE_AUTHORITY, lookup['scope'], 'complete'):
+        return 'CHANGE_RECEIPT_UNVERIFIED', []
+    searched = instant(receipt['searched_at'])
+    if not event_time <= searched <= instant(receipt['available_at']) <= instant(lookup['available_at']) <= cutoff:
+        return 'CHANGE_RECEIPT_TIME_UNVERIFIED', []
+    at_search = scoped_tickets(case['tickets'], lookup['scope'], searched)
+    returned = {ticket['id'] for ticket in at_search}
+    if returned != set(receipt['ticket_ids']):
+        return 'CHANGE_RECEIPT_RESULTS_MISMATCH', []
+    current = scoped_tickets(case['tickets'], lookup['scope'], cutoff)
+    if returned != {ticket['id'] for ticket in current}:
+        return 'CHANGE_RECEIPT_STALE', []
+    return None, at_search
 
 
 def context(case, route, child, connections, sensors, cutoff):
@@ -44,19 +80,19 @@ def context(case, route, child, connections, sensors, cutoff):
     if ((lookup_scope['host'], lookup_scope['user']) != (child['Computer'], child.get('User'))
             or not start <= instant(child['utc']) < end):
         return 'pending-evidence', ['CHANGE_LOOKUP_OUT_OF_SCOPE'], evidence
+    event_time = instant(child['utc'])
+    issue, returned = verify_lookup_receipt(case, lookup, event_time, cutoff)
+    if issue:
+        return 'pending-evidence', [issue], evidence
+    evidence.append(lookup['result_ref'])
+    evidence.extend(ticket['id'] for ticket in case['tickets'] if instant(ticket['available_at']) <= cutoff)
     applicable = []
-    found_tickets = []
-    for ticket in case['tickets']:
-        if instant(ticket['available_at']) > cutoff:
-            continue
-        found_tickets.append(ticket['id'])
+    for ticket in returned:
         start, end = interval(ticket['start'], ticket['end'])
-        if (ticket['status'] == 'approved' and ticket['host'] == child['Computer']
-                and ticket['user'] == child.get('User') and start <= instant(child['utc']) < end
+        if (ticket['status'] == 'approved' and start <= event_time < end
                 and image(ticket['image']) == child['image_normalized']
                 and image(ticket['parent']) == image(case['alert']['parent'])):
             applicable.append(ticket)
-    evidence.extend(found_tickets)
     if len(applicable) > 1:
         return 'pending-evidence', ['MULTIPLE_APPLICABLE_CHANGES'], evidence
     if applicable:
@@ -106,6 +142,8 @@ def decision(case, policy, link, child, parent, scope_result, sensors, connectio
         lifecycle, severity, priority, confidence, owner, action = state
         lookup = case['change_lookup']
         result['change_lookup'] = lookup if instant(lookup['available_at']) <= cutoff else None
+        result['change_search_receipt'] = next((receipt for receipt in case.get('change_receipts', [])
+                                                if receipt['id'] in context_ids), None)
         result.update(lifecycle=lifecycle, severity=severity, priority=priority, urgency=priority,
                       confidence=confidence, owner=owner, next_action=action,
                       check_in_utc=utc(cutoff + timedelta(minutes=10)),
