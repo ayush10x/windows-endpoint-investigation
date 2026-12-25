@@ -1,8 +1,8 @@
 # Windows endpoint investigation and escalation
 
-An updater launches an unusual child on a fictional finance workstation. This SOC L1 work sample shows how to decide whether to close as an approved update, request evidence, or escalate a scoped response for approval.
+An updater launches an unexpected child process on a fictional finance workstation. This SOC L1 work sample shows how to decide whether to close as an approved update, request evidence, or escalate a scoped response for approval.
 
-**Main case:** Two endpoints match the child image path and one has unknown coverage. The evidence supports recommending simulated containment for LAB-FIN-01 only. The exercise remains open while coverage and destination evidence are unresolved.
+**Main case:** Two endpoints show the same executable path and one has unknown coverage. The evidence supports recommending simulated containment for LAB-FIN-01 only. The exercise remains open while coverage and destination evidence are unresolved.
 
 **Local result:** The context policy matched all nine authored synthetic scenarios, including three non-blind reserve cases.
 

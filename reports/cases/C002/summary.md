@@ -2,13 +2,13 @@
 
 `C002 · escalate`
 
+**Finding:** The updater launched a process on LAB-FIN-01 that connected to the destination flagged in the fictional network reference. CHG-002 covers LAB-FIN-02 only. Escalate LAB-FIN-01 to the Incident lead for a simulated containment decision.
+
 **Scenario status:** `open` · cutoff `2026-01-14T16:21:00.000000Z` · Incident lead · check-in `2026-01-14T16:31:00.000000Z`
 
 **Alert and review:** A-C002 · revision 1 · 14 January 2026. See the separate post-receipt exercise for later scenario evidence. The alert selector is the designated Sysmon EID 1 record for LAB-FIN-01. The trigger is `process-link/v1`; detection arrival and historical analyst review time are unavailable. Account `LAB\deploy-svc`.
 
 **Exercise verification:** `verification-pending`
-
-**Finding:** The updater created the alert child on LAB-FIN-01. CHG-002 applies to LAB-FIN-02. The child’s recorded connection matches the destination exclusion supplied by the fictional Network service owner.
 
 **Process evidence:** Parent at 16:04 UTC `LAB-X002:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:101` → child at 16:05 UTC `LAB-X002:LAB-FIN-01:Microsoft-Windows-Sysmon:Microsoft-Windows-Sysmon/Operational:102`. The bounded same-host, same-export join found one earlier matching parent GUID. [Executed link](../../../evidence/C002/process-link.json) · [raw fixture](../../../fixtures/C002.json).
 
