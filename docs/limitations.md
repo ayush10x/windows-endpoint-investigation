@@ -6,4 +6,4 @@
 - The policy uses exact fictional ticket and package references. An actual analyst would verify references with the appropriate authorized source and separately resolve unexplained activity.
 - The nine known scenarios exercise routes by design. The three local reserves are non-blind. An independent holder and human handoff remain pending.
 - Recorded verification is a fictional exercise. Two post-receipt nonmatches and one unknown leave the main case open. No production response, successful recovery or real risk reduction is claimed.
-- The demo is a timed script. A recording and human cold read are pending. Authorization to publish does not supply a code license.
+- The walkthrough is a self-paced written guide. A recording and human cold read are pending. Authorization to publish does not supply a code license.

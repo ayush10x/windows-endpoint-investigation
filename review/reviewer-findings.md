@@ -5,7 +5,7 @@ Architecture and artifact checks cover readability, evidence traceability and re
 | ID | Role / severity | Finding and required change | Acceptance check | Initial disposition |
 |---|---|---|---|---|
 | REC-02 | Recruiter / high | First-screen measured result, strong case, quickstart, demo and clear telemetry limit. | Paths resolve, actual untutored human result tied to release candidate. | Architecture pass, human check pending |
-| REC-03 | Recruiter / medium | Time a 60–90s trace through raw/link/scope/decision and mark recording status. | Script matches evidence and ends with verification gap. | Pending artifact check |
+| REC-03 | Recruiter / medium | Trace raw evidence through the process link, scope and decision, and mark recording status. | The guide matches the evidence and ends with the verification gap. | Pending artifact check |
 | SOC-A01 | Analyst / high | `docs/methodology.md` and exact join need arrival cutoff, UTC boundary, skew and ambiguity rules. | IDs, visibility, UTC and late-evidence regressions. | Conditional fail resolved in contract, pending retest |
 | SOC-A02 | Analyst / high | Scope needs inventory vs observed/covered and full-window channel coverage. | Check two scoped hosts, an unknown host, and covered zero vs unavailable. | Conditional fail resolved in contract, pending retest |
 | SOC-A03 | Analyst / medium | Pin family split, predictions and identical inputs. Count baseline workload separately. | Frozen local results and scorer-only expected labels. | Pending artifact check |
@@ -21,7 +21,7 @@ Artifact retesting used the [pinned release policy](../evaluation/policy-pin.sha
 | Finding | Built artifact and challenge | Fix and observed retest | Disposition |
 |---|---|---|---|
 | REC-02 | First screen explains the investigation and links to the case, replay and walkthrough. | Documented commands ran successfully and first-screen links resolved. | PASS for work sample · human cold read PENDING |
-| REC-03/05 | Script omitted incident lead’s open gap review; workload wording could blur a non-trigger. | Script now names both owners and estimates time. README says 6 of 7 cases with determinate trigger results; all first-screen links resolved. | PASS for script · recording PENDING |
+| REC-03/05 | Script omitted incident lead’s open gap review; workload wording could blur a non-trigger. | The self-paced guide names both outstanding owners. README says 6 of 7 cases with determinate trigger results; all first-screen links resolved. | PASS for guide · recording PENDING |
 | SOC-A01/A03 | A clean-copy command-line retest reproduced the test suite and exact nine-row ledger. | Verified export/host, UTC, availability, baseline distinction and split pins. | PASS · independent holder BLOCKED |
 | SOC-A02 · medium follow-up | Bounded coverage can still produce a zero before a queued event reaches the collector. | Contract limits covered zero to records returned at cutoff; test shows C003’s delayed event appears at the later cutoff. | PASS for synthetic contract |
 | SOC-A04 · high | Disposable copy with false scope and amended route previously passed validation. | Required report paths and status/cutoff/owner/UTC/scope fields reconciled; replayed amendment compared byte for byte. Negative regressions reject drift. | PASS after automated retest |

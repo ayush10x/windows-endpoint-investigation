@@ -8,7 +8,7 @@ An updater launches an unusual child on a fictional finance workstation. This SO
 
 **Limit:** Real Sysmon export, blind evaluation and independent human replay are pending.
 
-[Escalation case](reports/cases/C002/summary.md) · [Offline replay](docs/runbook.md) · [Walkthrough guide](demo/walkthrough.md)
+[Escalation case](reports/cases/C002/summary.md) · [Offline replay](docs/runbook.md) · [Self-paced C002 walkthrough](demo/walkthrough.md)
 
 ## Evidence and results
 
