@@ -34,6 +34,11 @@
       "owner": "Incident lead"
     }
   ],
+  "recommendation": {
+    "action": "mock-host-isolation",
+    "host": "LAB-FIN-01",
+    "owner": "Incident lead"
+  },
   "rescope": {
     "counts": {
       "match": 0,
@@ -78,6 +83,28 @@
     "window_start_utc": "2026-01-14T16:24:00.000000Z"
   },
   "residual_risk_owner": "Incident lead",
+  "role_responsibilities": [
+    [
+      "Incident lead",
+      "Approve the exact simulated target, action and operator by the approval deadline. Set an expiry and own residual risk or recovery decisions."
+    ],
+    [
+      "Duty incident manager",
+      "Take over overdue lead-owned checks and assign a revised checkpoint while the case stays open."
+    ],
+    [
+      "Endpoint operator",
+      "Verify preflight and document the simulated receipt against the authorization, target, action and execution time."
+    ],
+    [
+      "Finance service owner",
+      "Prove standby readiness before the action and verify finance close afterward. If the post-action check fails, invoke the fictional finance continuity plan and request a rollback decision from the incident lead."
+    ],
+    [
+      "Verification analyst",
+      "Repeat the bounded path query after the receipt, obtain missing coverage and report by the verification deadline."
+    ]
+  ],
   "scope_followups": [
     {
       "action": "Validate deployment approval and evidence for this separate path match",

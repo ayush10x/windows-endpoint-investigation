@@ -4,7 +4,7 @@ from datetime import timedelta
 from queries.process_link import identifiers
 from src.input import image, instant, interval, utc
 
-VERSION = '1.2'
+VERSION = '1.3'
 POLICIES = ('baseline', 'context')
 CHANGE_SOURCE = 'simulated-change-register'
 CHANGE_AUTHORITY = 'Change desk'
@@ -49,8 +49,9 @@ def verify_lookup_receipt(case, lookup, event_time, cutoff):
     if returned != set(receipt['ticket_ids']):
         return 'CHANGE_RECEIPT_RESULTS_MISMATCH', []
     current = scoped_tickets(case['tickets'], lookup['scope'], cutoff)
-    if returned != {ticket['id'] for ticket in current}:
-        return 'CHANGE_RECEIPT_STALE', []
+    newly_visible = [ticket for ticket in current if ticket['id'] not in returned]
+    if newly_visible:
+        return 'CHANGE_RECEIPT_STALE', newly_visible
     return None, at_search
 
 
@@ -83,6 +84,8 @@ def context(case, route, child, connections, sensors, cutoff):
     event_time = instant(child['utc'])
     issue, returned = verify_lookup_receipt(case, lookup, event_time, cutoff)
     if issue:
+        if issue == 'CHANGE_RECEIPT_STALE':
+            evidence.extend([lookup['result_ref'], *(ticket['id'] for ticket in returned)])
         return 'pending-evidence', [issue], evidence
     evidence.append(lookup['result_ref'])
     evidence.extend(ticket['id'] for ticket in case['tickets'] if instant(ticket['available_at']) <= cutoff)
@@ -142,8 +145,18 @@ def decision(case, policy, link, child, parent, scope_result, sensors, connectio
         lifecycle, severity, priority, confidence, owner, action = state
         lookup = case['change_lookup']
         result['change_lookup'] = lookup if instant(lookup['available_at']) <= cutoff else None
-        result['change_search_receipt'] = next((receipt for receipt in case.get('change_receipts', [])
-                                                if receipt['id'] in context_ids), None)
+        cited_receipt = next((receipt for receipt in case.get('change_receipts', [])
+                              if receipt['id'] in context_ids), None)
+        if 'CHANGE_RECEIPT_STALE' in reasons:
+            owner = CHANGE_AUTHORITY
+            action = 'Rerun the scoped change search and reconcile the newly available tickets'
+            result['stale_change_search'] = dict(
+                rejected_receipt_id=cited_receipt['id'],
+                newly_available_ticket_ids=sorted(ticket['id'] for ticket in case['tickets']
+                                                  if ticket['id'] in context_ids),
+            )
+            cited_receipt = None
+        result['change_search_receipt'] = cited_receipt
         result.update(lifecycle=lifecycle, severity=severity, priority=priority, urgency=priority,
                       confidence=confidence, owner=owner, next_action=action,
                       check_in_utc=utc(cutoff + timedelta(minutes=10)),

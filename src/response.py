@@ -8,7 +8,7 @@ def modeled(entry, fields):
             and set(fields.split()) <= entry.keys())
 
 
-def verified_gap_disposition(case, rows, child, decision, receipt, review, support, scope_cutoff, handoff):
+def verified_gap_disposition(case, rows, child, decision, receipt, review, support, scope_cutoff, handoff, reserved_ids):
     fields = 'id receipt_id accepted_by status support_id reference_id connection_evidence_id utc'
     if not modeled(review, fields) or not modeled(
             support, 'id kind source host receipt_id reference_id connection_evidence_id conclusion utc'):
@@ -30,8 +30,8 @@ def verified_gap_disposition(case, rows, child, decision, receipt, review, suppo
     review_id = identifier(review['id'])
     supported = (
         valid_connection
-        and support_id not in decision['evidence_ids']
-        and review_id not in {support_id, receipt['id'], *decision['evidence_ids']}
+        and review_id != support_id
+        and {review_id, support_id}.isdisjoint(reserved_ids)
         and (review['receipt_id'], review['reference_id'], review['support_id'], review['accepted_by'])
         == (receipt['id'], destination['id'], support_id, handoff['lead'])
         and (support['host'], support['receipt_id'], support['reference_id'], support['connection_evidence_id'])
@@ -64,6 +64,15 @@ def verify(case, rows, child, decision, drill, input_hash):
     require(handoff['host'] == case['alert']['host'] and handoff['action'] == 'mock-host-isolation',
             'exercise recommendation outside scope')
     a, p, r, h, s, g = (drill.get(key) for key in ('authorization', 'preflight', 'receipt', 'health', 'rescope', 'gap_review'))
+    exercise_ids = [identifier(handoff['id'])]
+    exercise_ids.extend(identifier(item['id']) for item in (a, p, r, h, s) if modeled(item, 'id'))
+    source_records = [case['change_lookup'], case['destination_reference'],
+                      *case['tickets'], *case['packages'], *case.get('change_receipts', [])]
+    source_ids = {item['id'] for item in source_records} | {row['evidence_id'] for row in rows}
+    require(len(set(exercise_ids)) == len(exercise_ids) and source_ids.isdisjoint(exercise_ids),
+            'duplicate exercise evidence ID')
+    reserved_ids = source_ids | set(exercise_ids)
+
     cutoff = instant(decision['decision_cutoff_utc'])
     due, check_in = interval(handoff['approver_due'], handoff['next_check'])
     require(cutoff <= due, 'approval deadline precedes decision')
@@ -90,14 +99,14 @@ def verify(case, rows, child, decision, drill, input_hash):
         == (a['id'], p['id'], a['host'], a['action'], a['operator'], 'recorded-simulated')
         and instant(r['utc']) < instant(a['expires_utc']))
     health_ok = bool(
-        receipt_ok and modeled(h, 'receipt_id preflight_id host standby workflow checked_by result utc')
+        receipt_ok and modeled(h, 'id receipt_id preflight_id host standby workflow checked_by result utc')
         and (h['receipt_id'], h['preflight_id'], h['host'], h['standby'], h['workflow'], h['checked_by'], h['result'])
         == (r['id'], p['id'], r['host'], standby, workflow, handoff['service_owner'], 'pass')
         and instant(r['utc']) <= instant(h['utc']) <= check_in)
 
     scope_result = None
     scope_ok = False
-    if receipt_ok and modeled(s, 'receipt_id verifier input_sha256 start end cutoff classifications'):
+    if receipt_ok and modeled(s, 'id receipt_id verifier input_sha256 start end cutoff classifications'):
         start, end = interval(s['start'], s['end'])
         scope_cutoff = instant(s['cutoff'])
         if (s['receipt_id'] == r['id'] and s['verifier'] == handoff['verifier'] and s['input_sha256'] == input_hash
@@ -108,7 +117,7 @@ def verify(case, rows, child, decision, drill, input_hash):
     disposition = None
     if scope_ok and child:
         disposition = verified_gap_disposition(case, rows, child, decision, r, g, drill.get('gap_evidence'),
-                                               scope_cutoff, handoff)
+                                               scope_cutoff, handoff, reserved_ids)
     checks = dict(authorization=authorized, finance_preflight=readiness_ok, receipt=receipt_ok,
                   finance_health=health_ok, observed_rescope=scope_ok, gap_review=disposition is not None)
     tasks = {
@@ -135,12 +144,27 @@ def verify(case, rows, child, decision, drill, input_hash):
     if receipt_ok and not health_ok:
         recovery = dict(owner=handoff['service_owner'], decision_owner=handoff['lead'], due=utc(check_in),
                         action='Escalate standby failure, invoke the finance continuity plan, and request a rollback decision')
+    role_responsibilities = [
+        [handoff['lead'], 'Approve the exact simulated target, action and operator by the approval deadline. '
+                         'Set an expiry and own residual risk or recovery decisions.'],
+        [handoff['duty_manager'], 'Take over overdue lead-owned checks and assign a revised checkpoint '
+                                 'while the case stays open.'],
+        [handoff['operator'], 'Verify preflight and document the simulated receipt against the authorization, '
+                             'target, action and execution time.'],
+        [handoff['service_owner'], 'Prove standby readiness before the action and verify finance close afterward. '
+                                  'If the post-action check fails, invoke the fictional finance continuity plan '
+                                  'and request a rollback decision from the incident lead.'],
+        [handoff['verifier'], 'Repeat the bounded path query after the receipt, obtain missing coverage '
+                             'and report by the verification deadline.'],
+    ]
     complete = all(checks.values())
     return dict(case_id=case['case_id'], verification_origin='simulated', checks=checks, rescope=scope_result,
+                recommendation=dict(host=handoff['host'], action=handoff['action'], owner=handoff['lead']),
                 status='verified-simulated' if complete else 'verification-pending',
                 lifecycle='closed-simulated' if complete else 'open',
                 handoff=dict(approval_due_utc=utc(due), verification_due_utc=utc(check_in),
                              escalation_owner=handoff['lead'], lead_overdue_owner=handoff['duty_manager']),
                 execution_eligible=readiness_ok, finance_recovery=recovery, outstanding=outstanding,
                 gap_disposition=disposition, scope_followups=scope_followups,
+                role_responsibilities=role_responsibilities,
                 residual_risk_owner=handoff['lead'])

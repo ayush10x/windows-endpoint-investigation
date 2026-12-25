@@ -40,3 +40,11 @@ Unauthenticated requests returned HTTP 200 for the repository, [escalation case]
 - The response distinguishes explained destination evidence from accepted residual risk. It carries the review and support record IDs for a completed disposition. The published exercise remains open.
 - Release validation verifies the separate deployment task and overdue routing. Simulated lead-owned timeouts go to the Duty incident manager.
 - Generated contextual deadlines use the same UTC year bounds as parsed input.
+
+## Decision audit and memo verification
+
+- At the cutoff when a new in-scope ticket arrives, a stale-search decision retains the rejected receipt and the new ticket IDs, clears the verified receipt field, and gives the Change desk a search refresh. The preceding cutoff preserves the earlier route and excludes the future ticket.
+- Exercise records use distinct IDs. A gap review or supporting record cannot reuse a source ID or another exercise record's ID. The collision regression keeps C002 open even with complete re-scope and otherwise valid proof.
+- The executive memo has one checked decision request and one checked table for separate matched-endpoint tasks. The response supplies the recommendation target, action, and owner. Mutating the request, appending contradictory decision prose in that section, or altering follow-up ownership fails release validation.
+
+The C002 summary and executive memo are also pinned as complete released files. Canonical checks run before digest checks so scope and ownership changes report the affected field. A prose-only change outside the checked sections fails until the report is intentionally reviewed and re-pinned.

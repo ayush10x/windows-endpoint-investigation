@@ -229,11 +229,22 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(results['context']['reason_codes'], ['CHANGE_RECEIPT_RESULTS_MISMATCH'])
 
         case, _, meta = self.use()
-        late = dict(case['tickets'][0], host='LAB-FIN-01', id='CHG-LATE', available_at='2026-01-14T16:19:00Z')
+        late = dict(case['tickets'][0], host='LAB-FIN-01', id='CHG-LATE', available_at='2026-01-14T16:22:00Z')
         case['tickets'].append(late)
-        _, results, _ = replay_case((case, normalize(case), meta), ('context',))
-        self.assertEqual(results['context']['route'], 'pending-evidence')
-        self.assertEqual(results['context']['reason_codes'], ['CHANGE_RECEIPT_STALE'])
+        bundle = (case, normalize(case), meta)
+        before = replay_case(bundle, ('context',), '2026-01-14T16:21:59Z')[1]['context']
+        self.assertEqual(before['route'], 'escalate')
+        self.assertNotIn('CHG-LATE', before['evidence_ids'])
+        self.assertNotIn('stale_change_search', before)
+        at_arrival = replay_case(bundle, ('context',), late['available_at'])[1]['context']
+        self.assertEqual(at_arrival['route'], 'pending-evidence')
+        self.assertEqual(at_arrival['reason_codes'], ['CHANGE_RECEIPT_STALE'])
+        self.assertEqual(at_arrival['owner'], 'Change desk')
+        self.assertIn('Rerun the scoped change search', at_arrival['next_action'])
+        self.assertIsNone(at_arrival['change_search_receipt'])
+        self.assertEqual(at_arrival['stale_change_search'], dict(
+            rejected_receipt_id='CHANGE-SEARCH-C002', newly_available_ticket_ids=['CHG-LATE']))
+        self.assertLessEqual({'CHANGE-SEARCH-C002', 'CHG-LATE'}, set(at_arrival['evidence_ids']))
 
     def test_scope_uses_observed_child_and_preserves_missing_as_unknown(self):
         files, result, _ = self.run_case('C006')
@@ -445,6 +456,18 @@ class ReplayTests(unittest.TestCase):
                 result = check(altered)
                 self.assertEqual(result['lifecycle'], 'open')
                 self.assertIsNone(result['gap_disposition'])
+        for collision in ('RCPT-C002', 'NET-002', 'AUTH-C002', 'SCOPE-C002', 'GAP-C002'):
+            with self.subTest(support_id=collision):
+                altered = copy.deepcopy(drill)
+                altered['gap_evidence']['id'] = collision
+                altered['gap_review']['support_id'] = collision
+                result = check(altered)
+                self.assertEqual(result['lifecycle'], 'open')
+                self.assertIsNone(result['gap_disposition'])
+        altered = copy.deepcopy(drill)
+        altered['health']['id'] = altered['receipt']['id']
+        with self.assertRaisesRegex(ValueError, 'duplicate exercise evidence ID'):
+            check(altered)
         resolved = check(drill)
         self.assertTrue(all(resolved['checks'].values()))
         self.assertEqual(resolved['status'], 'verified-simulated')

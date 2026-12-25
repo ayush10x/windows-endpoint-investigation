@@ -12,9 +12,17 @@
 
 **Verification deadline:** `2026-01-14T16:32:00.000000Z`
 
-**Initial decision at 16:21 UTC.** Request incident lead approval for simulated isolation of LAB-FIN-01 only. CHG-002 covered LAB-FIN-02. EID 3 record 105 connects the selected LAB-FIN-01 child to the destination recorded in NET-002. The path query found two hosts with matching child images and one host with unknown coverage. [Alert summary](../cases/C002/summary.md) · [Case appendix](../cases/C002/appendix.md) · [Initial scope](../../evidence/C002/scope.json)
+## Decision requested
 
-The asset represents end-of-day finance close. Workflow disruption, exposure and compromise are unknown. A read-only request alone leaves the unexpected activity unresolved during the decision window. Any simulated isolation requires the Finance service owner to demonstrate that LAB-FIN-STANDBY can complete and reconcile the finance close before execution. Hold the exercise if readiness is missing, late or failed. The Change desk separately validates the LAB-FIN-02 match by the verification deadline. The simulated authorization covers LAB-FIN-01.
+Request Incident lead approval for simulated isolation of LAB-FIN-01 only.
+
+## Evidence and context
+
+CHG-002 covered LAB-FIN-02. EID 3 record 105 connects the selected LAB-FIN-01 child to the destination recorded in NET-002. The path query found two hosts with matching child images and one host with unknown coverage. [Alert summary](../cases/C002/summary.md) · [Case appendix](../cases/C002/appendix.md) · [Initial scope](../../evidence/C002/scope.json)
+
+The asset represents end-of-day finance close. Workflow disruption, exposure and compromise are unknown. A read-only request alone leaves the unexpected activity unresolved during the decision window. Any simulated isolation requires the Finance service owner to demonstrate that LAB-FIN-STANDBY can complete and reconcile the finance close before execution. Hold the exercise if readiness is missing, late or failed. Use the separate handoff below for any other matched endpoint.
+
+## Scenario responsibilities
 
 | Role | Scenario responsibility |
 |---|---|

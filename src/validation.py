@@ -25,6 +25,7 @@ PIN_INVENTORY = {
         'src/__init__.py', 'src/__main__.py', 'src/input.py', 'src/policy.py', 'src/response.py',
         'src/validation.py', 'queries/__init__.py', 'queries/network.py', 'queries/process_link.py',
         'queries/scope.py', 'evaluation/score.py', 'fixtures/manifest.csv', 'reports/escalation/exercise.json',
+        'reports/escalation/manager-memo.md', 'reports/cases/C002/summary.md',
     },
     'prediction-freeze': {'evidence/baseline.json', 'evidence/context.json'},
 }
@@ -55,7 +56,7 @@ def validate_pins(root, manifest):
                 require(live[case_id][field] == value, f'frozen case drift: {case_id}/{field}')
 
 
-def table_cells(source, marker):
+def table_cells(source, marker, terminal=False):
     """Read the rows of a single named Markdown table."""
     sections = source.split(marker + '\n')
     require(len(sections) == 2, f'expected one report table: {marker}')
@@ -67,6 +68,9 @@ def table_cells(source, marker):
         if not line.startswith('|'):
             break
         rows.append([cell.strip() for cell in line.strip('|').split('|')])
+    if terminal:
+        require(not any(line.strip() for line in lines[2 + len(rows):]),
+                f'unchecked text after report table: {marker}')
     return rows
 
 
@@ -79,6 +83,15 @@ def validate_amendment(source, initial, amended):
 
 
 def validate_handoff(source, response):
+    recommendation = response['recommendation']
+    action = {'mock-host-isolation': 'simulated isolation'}[recommendation['action']]
+    request = f"Request {recommendation['owner']} approval for {action} of {recommendation['host']} only."
+    sections = source.split('## Decision requested\n')
+    require(len(sections) == 2
+            and sections[1].split('\n## Evidence and context\n', 1)[0].strip() == request,
+            'stale response decision request')
+    require(table_cells(source, '## Scenario responsibilities') == response['role_responsibilities'],
+            'stale response role responsibilities')
     handoff = response['handoff']
     require(f"**Approval deadline:** `{handoff['approval_due_utc']}`" in source.splitlines()
             and f"**Verification deadline:** `{handoff['verification_due_utc']}`" in source.splitlines(),
@@ -89,7 +102,7 @@ def validate_handoff(source, response):
             'stale response follow-up owner, action, deadline or escalation')
     separate = [[task[key] for key in ('host', 'owner', 'due', 'action', 'overdue_to')]
                 for task in response['scope_followups']]
-    require(table_cells(source, '## Other matched endpoints') == separate,
+    require(table_cells(source, '## Other matched endpoints', terminal=True) == separate,
             'stale separate endpoint follow-up')
 
 
@@ -175,7 +188,6 @@ def validate(manifest, bundles, files, reference=None):
         root = reference.resolve().parent
         require((root / 'fixtures/manifest.csv').resolve() == manifest.resolve(),
                 'release-reference validation requires the release manifest')
-        validate_pins(root, manifest)
         for path, candidate in files.items():
             published = reference / path
             if published.is_file():
@@ -208,5 +220,6 @@ def validate(manifest, bundles, files, reference=None):
         require(raw_bytes(root / 'evaluation/results.json') == encoded(summary), 'stale score results')
         require(raw_bytes(root / 'evaluation/ledger.csv') == ledger.encode(), 'stale score ledger')
         links, reports = validate_reports(root, cases, files, checked, amended_decisions['context'])
+        validate_pins(root, manifest)
     return dict(cases=len(bundles), exact_replay_snapshots=count, checked_reports=reports,
                 checked_relative_links=links, input_trace='verified', result='pass')

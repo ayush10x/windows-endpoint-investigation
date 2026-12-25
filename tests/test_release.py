@@ -38,6 +38,20 @@ class ReleaseTests(unittest.TestCase):
         memo = 'reports/escalation/manager-memo.md'
         amendment = 'reports/cases/C003/amendment.md'
         mutations = [
+            (memo, 'CHG-002 covered LAB-FIN-02.', 'CHG-002 covered LAB-FIN-02. Isolate LAB-FIN-02.',
+             'frozen artifact mismatch'),
+            (summary, 'recommendation for LAB-FIN-01.', 'recommendation for LAB-FIN-02.',
+             'frozen artifact mismatch'),
+            (memo, '| Incident lead | Approve the exact', '| Endpoint operator | Approve the exact',
+             'stale response role responsibilities'),
+            (memo, '| Duty incident manager | Take over', '| Endpoint operator | Take over',
+             'stale response role responsibilities'),
+            (memo, 'Take over overdue lead-owned checks', 'Delegate overdue lead-owned checks to the operator',
+             'stale response role responsibilities'),
+            (memo, 'isolation of LAB-FIN-01 only', 'isolation of LAB-FIN-02 only', 'stale response decision request'),
+            (memo, 'Request Incident lead approval', 'Request Endpoint operator approval', 'stale response decision request'),
+            (memo, 'of LAB-FIN-01 only.', 'of LAB-FIN-01 only.\\n\\nIsolate LAB-FIN-02 instead.',
+             'stale response decision request'),
             (summary, '2 match · 0 nonmatch', '3 match · 0 nonmatch', 'stale scope'),
             (summary, '· Incident lead · check-in', '· Endpoint operator · check-in', 'stale lifecycle'),
             (summary, '`verification-pending`', '`verified-simulated`', 'stale exercise verification'),
@@ -62,6 +76,8 @@ class ReleaseTests(unittest.TestCase):
             ('evidence/C003/amended-context.json', '"route": "escalate"', '"route": "pending-evidence"',
              'stale C003 amended'),
         ]
+        trailing = (self.copy / memo).read_text() + '\nThe Endpoint operator owns the separate endpoint check.\n'
+        self.reject(memo, trailing, 'unchecked text after report table')
         for relative, old, new, expected in mutations:
             with self.subTest(relative=relative, old=old):
                 self.reject(relative, (self.copy / relative).read_text().replace(old, new, 1), expected)

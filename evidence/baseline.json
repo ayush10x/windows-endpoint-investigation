@@ -15,7 +15,7 @@
       },
       "input_sha256": "0accd16b7b6e9b1d81771ae0e8d65878ae3535ed863524fb918cc03a7daca97e",
       "policy": "baseline",
-      "policy_version": "1.2",
+      "policy_version": "1.3",
       "query_output": "C001/process-link.json",
       "reason_codes": [
         "UPDATER_CHILD_PATTERN"
@@ -42,7 +42,7 @@
       },
       "input_sha256": "aa048601e45cbe46b343ca9d18e784164f43ebb20b63c18c980a9e6c56c1b2e3",
       "policy": "baseline",
-      "policy_version": "1.2",
+      "policy_version": "1.3",
       "query_output": "C002/process-link.json",
       "reason_codes": [
         "UPDATER_CHILD_PATTERN"
@@ -69,7 +69,7 @@
       },
       "input_sha256": "f8b8693cafb6e780673ee353a95a1da24d3e1c5cf3e3c2c5d8291cabd81c0248",
       "policy": "baseline",
-      "policy_version": "1.2",
+      "policy_version": "1.3",
       "query_output": "C003/process-link.json",
       "reason_codes": [
         "UPDATER_CHILD_PATTERN"
@@ -96,7 +96,7 @@
       },
       "input_sha256": "7d7cc02f65d38b64a1e787c71d7dfccbf75175f41ea052c176a92ebe1cbe85a1",
       "policy": "baseline",
-      "policy_version": "1.2",
+      "policy_version": "1.3",
       "query_output": "C004/process-link.json",
       "reason_codes": [
         "PROCESS_CHAIN_UNRESOLVED"
@@ -122,7 +122,7 @@
       },
       "input_sha256": "06134a345bc205a05559b14c4f72b237b4f372785ace2a82e10264522092a00d",
       "policy": "baseline",
-      "policy_version": "1.2",
+      "policy_version": "1.3",
       "query_output": "C005/process-link.json",
       "reason_codes": [
         "UPDATER_CHILD_PATTERN"
@@ -146,7 +146,7 @@
       },
       "input_sha256": "3b71d71a034bade5f8b2f3cac2e72d10a32450b99747e630cb51f34270d85b56",
       "policy": "baseline",
-      "policy_version": "1.2",
+      "policy_version": "1.3",
       "query_output": "C006/process-link.json",
       "reason_codes": [
         "PROCESS_PATTERN_NOT_REPRODUCED"
@@ -170,7 +170,7 @@
       },
       "input_sha256": "92338d1768e9948551cf0b48a9ec3ea175c6c415a8ac6abb51cf6754f31a962e",
       "policy": "baseline",
-      "policy_version": "1.2",
+      "policy_version": "1.3",
       "query_output": "C007/process-link.json",
       "reason_codes": [
         "UPDATER_CHILD_PATTERN"
@@ -194,7 +194,7 @@
       },
       "input_sha256": "a2dfcbce0d4f438ff3adf439959238643cf3170438f66f05f47b27c24a9e50ad",
       "policy": "baseline",
-      "policy_version": "1.2",
+      "policy_version": "1.3",
       "query_output": "C008/process-link.json",
       "reason_codes": [
         "UPDATER_CHILD_PATTERN"
@@ -219,7 +219,7 @@
       },
       "input_sha256": "a0b56a1a6c836834f60deb8c1e4e7ba795d0556d9873a884d408bc4c486f0872",
       "policy": "baseline",
-      "policy_version": "1.2",
+      "policy_version": "1.3",
       "query_output": "C009/process-link.json",
       "reason_codes": [
         "PROCESS_CHAIN_UNRESOLVED"
