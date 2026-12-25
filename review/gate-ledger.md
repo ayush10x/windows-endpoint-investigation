@@ -13,7 +13,7 @@
 | E · simulated response | PASS for the verification logic. The [main fictional case stays open](../evidence/C002/response.json) on re-scope and evidence review. | Fictional verification analyst and incident lead · 16:32 UTC scenario clock |
 | Technical reproducibility | PASS. Fresh isolated replay, exact prediction and ledger comparison, [32 regression tests and Git screening](technical-verification.md). | Release validation · complete |
 | Human peer | PENDING. [Unbriefed packet](peer-handoff.md) prepared. | Independent peer · on availability |
-| Hiring | Walkthrough script complete. Human cold read and recording PENDING. [Demo](../demo/walkthrough.md) · [cold read](cold-reader.md). | Unbriefed reader · on availability |
+| Hiring | Walkthrough guide complete. Human cold read and recording PENDING. [Demo](../demo/walkthrough.md) · [cold read](cold-reader.md). | Unbriefed reader · on availability |
 | Reviewer | PASS for the synthetic sample after artifact review and targeted fixes. [Findings and retests](reviewer-findings.md). | Release validation · complete |
 | Public synthetic work sample | PUBLISHED as a synthetic work sample. GitHub main and first-screen links verified without authentication. [Publication evidence](technical-verification.md#public-access-check). Code license selection PENDING. | Public access check · complete |
 | Full real-export and peer verified | BLOCKED by real-source, independent evaluation and human peer gates. | Data owner and independent peer · when evidence becomes available |

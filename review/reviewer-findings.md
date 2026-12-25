@@ -38,7 +38,7 @@ Artifact retesting used the [pinned release policy](../evaluation/policy-pin.sha
 | Free-text simulated closure and missing preflight | Require a dated, linked destination disposition and standby readiness before fictional execution. Assign recovery when post-action health fails. | Placeholder and unrelated evidence leave the case open. Valid corroboration or typed risk acceptance permits simulated closure only after the other checks pass. |
 | Incomplete release pins and unchecked amendment prose | Require exact pin inventories, frozen manifest invariants, and agreement with the canonical amendment and response handoff. | Missing, altered, duplicated and unrelated entries fail. Changing the amendment route, times or owner and changing response owners or deadlines also fail. |
 | Unclear indicator and handoff scope | Document that host scope uses the observed child image. Surface matching path and digest separately from approval. Give C001 follow-ups and C002 verification deadlines explicit owners. | C006 and missing-child checks cover indicator selection. The C002 memo reconciles to the generated response. |
-| First-screen result and outside checks | Put C002 scope and single-host recommendation in the first screen and identify the walkthrough as a script. | Local links checked. Timed cold read, unbriefed peer replay, independently held cases and an authorized real export remain pending. |
+| First-screen result and outside checks | Put C002 scope and the single-host recommendation on the first screen and link the walkthrough guide. | Local links checked. Timed cold read, unbriefed peer replay, independently held cases and an authorized real export remain pending. |
 
 ## Latest technical retest
 

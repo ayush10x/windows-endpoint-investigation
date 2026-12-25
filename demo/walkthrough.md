@@ -1,11 +1,19 @@
-# Walkthrough script
+# Walk through the endpoint investigation
 
-Recording pending. The script is about 130 words. Estimated 70–85 seconds including brief pauses to point at evidence links.
+Use the C002 case to show how a suspicious process chain becomes a scoped recommendation for a simulated response.
 
-**0–15 seconds · start with the question.** A mock finance workstation needs to finish the end-of-day close. Its updater launched an unexpected child. The L1 question is whether to close as approved activity, ask for evidence, or escalate one host for approval.
+## Start with the alert
 
-**15–35 seconds · show [record 102](../fixtures/C002.json) and [link output](../evidence/C002/process-link.json).** This fictional Sysmon-shaped process record provides the child’s parent GUID. The exact query finds one earlier record with that GUID on the same host and export, record 101.
+Open the [C002 summary](../reports/cases/C002/summary.md). A fictional finance workstation needs to finish its close, and an updater launched an unexpected child process. Explain the three possible decisions: close as approved activity, request more evidence, or escalate.
 
-**35–60 seconds · show [scope](../evidence/C002/scope.json) and the [case](../reports/cases/C002/summary.md).** Two hosts match the path. The approval applies to LAB-FIN-02. LAB-FIN-01 also has a linked connection to the destination listed by a separate fictional reference. That corroboration supports urgent escalation.
+## Trace the process link
 
-**60–85 seconds · show [verification](../evidence/C002/response.json).** The exercise receipt matches LAB-FIN-01, and the finance standby check passes. The scope repeat still has one unknown endpoint. The verifier owes a new scope check and the incident lead must review the gap, so the simulated case stays open.
+Find record 102 in the [raw fixture](../fixtures/C002.json), then open the [process-link output](../evidence/C002/process-link.json). Show how the child’s parent GUID matches the earlier record 101 on the same host and within the same export.
+
+## Use scope and evidence to explain the decision
+
+Open the [scope output](../evidence/C002/scope.json) and the [network output](../evidence/C002/network.json). Two hosts match the image path and one lacks confirmed coverage. The change approval covers LAB-FIN-02. The linked connection on LAB-FIN-01 supports asking the incident lead to approve simulated containment for that host alone.
+
+## End with the handoff
+
+Use the [manager memo](../reports/escalation/manager-memo.md) and [response output](../evidence/C002/response.json). The simulated receipt and standby check pass. The Verification analyst still needs to check the endpoint with unknown coverage. The Incident lead owns the destination-evidence review. Explain why those open items keep the case open.
